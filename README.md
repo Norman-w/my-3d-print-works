@@ -9,6 +9,7 @@
 | 卫浴 | 洗手盆下水管转接件：连接两种外丝、带连续过渡和梅花握持纹 | [打开](works/bathroom/sink-drain-adapter/README.md) | <img src="works/bathroom/sink-drain-adapter/output/previews/sink_drain_adapter_v0.1_isometric_axes.png" alt="洗手盆下水管转接件" width="180"> | — |
 | 光学 / 收纳 | 角膜塑形镜清洁套装盒：铰链、锁扣和清洁收纳结构 | [打开](works/optics/orthokeratology-lens-cleaning-kit-box/README.md) | <img src="works/optics/orthokeratology-lens-cleaning-kit-box/output/previews/closed_preview.png" alt="角膜塑形镜清洁套装盒" width="180"> | [原仓库](https://github.com/Norman-w/OrthokeratologyLensCleaningKitBox) |
 | 健康 / 设备保护 | 理疗仪线缆串联保护盒：保护控制板、线缆出线和散热区域 | [打开](works/health/therapy-cable-inline-box/README.md) | <img src="works/health/therapy-cable-inline-box/output/previews/therapy-cable-inline-box_assembly.png" alt="理疗仪线缆串联保护盒" width="180"> | [原仓库](https://github.com/Norman-w/therapy-cable-inline-box-for-physio) |
+| 浇注工具 | PU AB 胶电钻搅拌棒：Ø10 mm 夹持段、三叶轴流桨和近底搅拌结构 | [打开](works/tools/pu-mixer/README.md) | — | — |
 
 > 收录标准：优先收录体量较小、生活中直接使用、以 3D 打印件为主体的作品。大型体育设备、复杂机构、电路和完整业务工程保留在原仓库，不进入这里。智能拖挂房车项目也保持在原仓库。
 
