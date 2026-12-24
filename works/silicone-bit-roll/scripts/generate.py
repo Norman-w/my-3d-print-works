@@ -34,12 +34,12 @@ def dimensions(specs,thickness=None):
     normal_top=max(2+b[0]/math.cos(math.pi/6) for b in specs if b[0]<=min_af+.5)
     large_top=max([2+b[0]/math.cos(math.pi/6) for b in specs if b[0]>min_af+.5] or [0])
     T=thickness if thickness is not None else math.ceil(max(2*normal_top-.2,large_top+1.5+.6)*2)/2
-    R=(T-1.5)/2;L=math.pi*R
-    Y=2*D+L;outer=[W+6,Y+6]
+    R=2.;L=math.pi*R
+    Y=2*D+L;outer=[W+6,Y+2*3.2+6]
     if max(outer)>250:raise ValueError(f"完整模具{outer[0]:.1f}×{outer[1]:.1f}mm超过单盘250mm有效边界；不缩小槽壁或改为错误拼模。请减少分组容量。")
     return {'panel_width_mm':W,'panel_depth_mm':D,'hinge_length_mm':L,'hinge_radius_mm':R,
-            'hinge_t_mm':1.2,'hinge_nominal_surface_strain_pct':100*1.2/(2*R),
-            'closed_thickness_mm':T,'closed_width_mm':W,'closed_depth_mm':D+R+.6,
+            'hinge_t_mm':.8,'hinge_anchor_z_mm':T/2-R,'hinge_nominal_surface_strain_pct':100*.8/(2*R),'hinge_outward_bulge_mm':R+.4,'previous_hinge_length_mm':math.pi*(T-1.5)/2,'previous_hinge_outward_bulge_mm':(T-1.5)/2+.6,
+            'closed_thickness_mm':T,'closed_width_mm':W,'closed_depth_mm':D+R+.4+2.6,
             'outer_x_mm':outer[0],'outer_y_mm':outer[1],'oversize_back_clearance_mm':T-1.5-large_top if large_top else None,
             'groups':group_rows}
 
@@ -129,7 +129,11 @@ def generate(specs,out,slice_check=False,previews=False):
         hard_contacts=[a for a in angles if not empty_check(specs,'motion_inner',temp,T,a)]
         if hard_contacts:raise ValueError(f'折叠时批头或内侧夹槽硬干涉：{hard_contacts}°')
         soft_contacts=[a for a in angles if not empty_check(specs,'motion_all',temp,T,a)]
-        if 180 in soft_contacts:raise ValueError('软边齿闭合姿态有几何重叠')
+        if 180 in soft_contacts:raise ValueError('软扣闭合姿态有几何重叠')
+        rim_contacts=[a for a in angles if not empty_check(specs,'motion_rim_only',temp,T,a)]
+        if rim_contacts:raise ValueError(f'平滑边墙折叠干涉：{rim_contacts}°')
+        hinge_contacts=[a for a in angles if not empty_check(specs,'hinge_clearance',temp,T,a)]
+        if hinge_contacts:raise ValueError(f'短铰链与批头/槽位干涉：{hinge_contacts}°')
         closed=temp/'closed.stl';render(specs,'closed',closed,T);sizes['measured_closed_envelope_mm']=mesh_bounds(closed)
         m,p,f=profiles(temp)
         project=temp/'bit_fold_mold.3mf'
@@ -143,10 +147,10 @@ def generate(specs,out,slice_check=False,previews=False):
             if len(plates)!=1 or instances!=2:raise ValueError(f"自动排版不是完整单盘两模：{len(plates)}盘/{instances}件")
             (out/'plate.png').write_bytes(z.read('Metadata/plate_1.png'))
         result={'specs':specs,'dimensions':sizes,'meshes':meshes,
-                'collision':{'closed_all':'empty','mold_collision':'empty','oversize_projection':'empty','hard_motion_angles':angles,'hard_motion_contact_angles':hard_contacts,'soft_edge_snap_contact_angles':soft_contacts,'soft_edge_closed':'empty'},
+                'collision':{'closed_all':'empty','mold_collision':'empty','oversize_projection':'empty','hard_motion_angles':angles,'hard_motion_contact_angles':hard_contacts,'soft_latch_snap_contact_angles':soft_contacts,'smooth_rim_contact_angles':rim_contacts,'hinge_bit_contact_angles':hinge_contacts,'soft_latch_closed':'empty'},
                 'slice_check':'not requested','plate_count':1,'objects':2,
                 'profile':'X1C 0.4 / Generic PETG / 0.20 mm / 5 walls / 20% infill / support off',
-                'unverified':['silicone hinge cyclic bending and demolding','soft teeth snap retention/force','real bit dimensions and extraction','leakage of mold seams']}
+                'unverified':['silicone hinge cyclic bending and demolding','blind-pocket soft latch snap retention/force','real bit dimensions and extraction','leakage of mold seams']}
         if slice_check:
             s=temp/'slice';s.mkdir()
             run([BAMBU,'--datadir',temp/'bambu','--slice','0','--outputdir',s,project],timeout=600)

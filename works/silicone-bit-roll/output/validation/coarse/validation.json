@@ -10,15 +10,19 @@
   "dimensions": {
     "panel_width_mm": 107,
     "panel_depth_mm": 49.24556788418711,
-    "hinge_length_mm": 26.703537555513243,
-    "hinge_radius_mm": 8.5,
-    "hinge_t_mm": 1.2,
-    "hinge_nominal_surface_strain_pct": 7.0588235294117645,
+    "hinge_length_mm": 6.283185307179586,
+    "hinge_radius_mm": 2.0,
+    "hinge_t_mm": 0.8,
+    "hinge_anchor_z_mm": 7.25,
+    "hinge_nominal_surface_strain_pct": 20.0,
+    "hinge_outward_bulge_mm": 2.4,
+    "previous_hinge_length_mm": 26.703537555513243,
+    "previous_hinge_outward_bulge_mm": 9.1,
     "closed_thickness_mm": 18.5,
     "closed_width_mm": 107,
-    "closed_depth_mm": 58.34556788418711,
+    "closed_depth_mm": 54.24556788418711,
     "outer_x_mm": 113,
-    "outer_y_mm": 131.19467332388746,
+    "outer_y_mm": 117.17432107555382,
     "oversize_back_clearance_mm": null,
     "groups": [
       {
@@ -47,42 +51,42 @@
     ],
     "measured_closed_envelope_mm": [
       107.0,
-      58.3455696105957,
+      54.24556875228882,
       18.5
     ]
   },
   "meshes": {
     "tray": {
-      "triangles": 44,
+      "triangles": 60,
       "connected_components": 1,
       "watertight": true,
-      "volume_mm3": 65840.89681516706,
+      "volume_mm3": 61439.66968230004,
       "size_mm": [
         113.0,
-        131.19467163085938,
-        17.649999618530273
+        117.17432403564453,
+        15.75
       ]
     },
     "lid": {
-      "triangles": 11500,
+      "triangles": 12628,
       "connected_components": 1,
       "watertight": true,
-      "volume_mm3": 220146.90298907307,
+      "volume_mm3": 164950.22847557237,
       "size_mm": [
         113.0,
-        131.19467163085938,
-        17.299999237060547
+        117.17432403564453,
+        16.75
       ]
     },
     "cast": {
-      "triangles": 4230,
+      "triangles": 3824,
       "connected_components": 1,
       "watertight": true,
-      "volume_mm3": 32627.527836436624,
+      "volume_mm3": 32889.125833455415,
       "size_mm": [
         107.0,
-        125.19467163085938,
-        14.65999984741211
+        108.42431783676147,
+        12.75
       ]
     }
   },
@@ -108,109 +112,106 @@
       180
     ],
     "hard_motion_contact_angles": [],
-    "soft_edge_snap_contact_angles": [
-      150,
-      155,
-      160,
-      165,
-      170,
-      175,
+    "soft_latch_snap_contact_angles": [
       178,
       179
     ],
-    "soft_edge_closed": "empty"
+    "smooth_rim_contact_angles": [],
+    "hinge_bit_contact_angles": [],
+    "soft_latch_closed": "empty"
   },
   "slice_check": {
     "error_string": "Success.",
     "layer_height": 0.20000000298023224,
-    "peak_rss_mb": 619.40625,
+    "peak_rss_mb": 625.609375,
     "plate_index": 0,
     "return_code": 0,
     "sliced_plates": [
       {
         "feature_type_times": {
-          "Bottom surface": 823.6466064453125,
-          "Bridge": 1290.9564208984375,
-          "Custom": 35.599700927734375,
-          "Gap infill": 676.6068725585938,
-          "Inner wall": 6901.1708984375,
-          "Internal solid infill": 3873.58642578125,
-          "Outer wall": 2373.2529296875,
-          "Sparse infill": 3479.088623046875,
-          "Top surface": 852.1286010742188,
-          "Travel": 2481.696533203125,
-          "Undefined": 2466.06396484375
+          "Bottom surface": 760.1716918945312,
+          "Bridge": 1118.618896484375,
+          "Custom": 35.57065200805664,
+          "Gap infill": 707.004150390625,
+          "Inner wall": 6964.28173828125,
+          "Internal solid infill": 3555.78564453125,
+          "Outer wall": 2400.033447265625,
+          "Overhang wall": 6.0240936279296875,
+          "Sparse infill": 2548.638671875,
+          "Top surface": 868.0038452148438,
+          "Travel": 2552.464599609375,
+          "Undefined": 2536.907958984375
         },
         "filament_change_times": 0,
         "filaments": [
           {
             "filament_id": "GFG99",
             "id": 1,
-            "main_used_g": 194.1954803466797,
-            "total_used_g": 194.1954803466797
+            "main_used_g": 174.6598663330078,
+            "total_used_g": 174.6598663330078
           }
         ],
         "id": 1,
         "layer_filament_change": 0,
-        "main_predication": 22749.841796875,
+        "main_predication": 21481.8515625,
         "obj_cached_cnt": 0,
         "objects": [
           {
             "bbox": {
-              "depth": 131.19467163085938,
-              "height": 17.649999618530273,
+              "depth": 117.17432403564453,
+              "height": 15.75,
               "width": 113.00000762939453,
               "x": 128.99998474121094,
-              "y": 62.402671813964844,
-              "z": 7.34862837248329e-10
+              "y": 69.412841796875,
+              "z": 0.0
             },
             "id": 5,
             "name": "tray.stl",
-            "triangle_count": 44
+            "triangle_count": 60
           },
           {
             "bbox": {
-              "depth": 131.19467163085938,
-              "height": 17.299999237060547,
+              "depth": 117.17432403564453,
+              "height": 16.75,
               "width": 113.0,
               "x": 14.000009536743164,
-              "y": 62.402671813964844,
-              "z": 1.469725674496658e-09
+              "y": 69.41282653808594,
+              "z": 0.0
             },
             "id": 9,
             "name": "lid.stl",
-            "triangle_count": 11500
+            "triangle_count": 12628
           }
         ],
         "times": {
-          "conflict_check_time": 416,
-          "detect_overhangs_time": 23,
-          "export_gcode_time": 2952,
+          "conflict_check_time": 356,
+          "detect_overhangs_time": 26,
+          "export_gcode_time": 3531,
           "flush_plan_time": 0,
-          "generate_support_material_time": 181,
-          "infill_generate_time": 776,
-          "infill_time": 1964,
+          "generate_support_material_time": 319,
+          "infill_generate_time": 753,
+          "infill_time": 2572,
           "ironing_time": 0,
-          "make_perimeters_time": 1595,
+          "make_perimeters_time": 1841,
           "multifilament_segment_2d_time": 0,
-          "other_slice_time": 2,
-          "prepare_infill_time": 1187,
+          "other_slice_time": 3,
+          "prepare_infill_time": 1819,
           "region_split_time": 1,
           "skirt_brim_time": 0,
-          "slice_layers_time": 131,
-          "sliced_time": 7321,
-          "sliced_time_with_cache": 2952,
+          "slice_layers_time": 120,
+          "sliced_time": 8854,
+          "sliced_time_with_cache": 3531,
           "support_detect_time": 0,
           "support_interface_time": 0,
           "support_normal_generate_time": 0,
           "support_toolpath_time": 0,
           "support_tree_generate_time": 0,
-          "toolpath_time": 182,
-          "wall_time": 1463,
+          "toolpath_time": 198,
+          "wall_time": 1720,
           "wipe_tower_time": 6
         },
-        "total_predication": 22769.77734375,
-        "triangle_count": 11544,
+        "total_predication": 21501.833984375,
+        "triangle_count": 12688,
         "warning_message": ""
       }
     ],
@@ -219,9 +220,9 @@
       "export_3mf_time": 0,
       "export_slicedata_time": 0,
       "export_time": 0,
-      "import_time": 27,
+      "import_time": 28,
       "load_slicedata_time": 0,
-      "prepare_time": 29
+      "prepare_time": 30
     },
     "upward_compatible_machine": [
       "Bambu Lab P1S 0.4 nozzle",
@@ -246,7 +247,7 @@
   "profile": "X1C 0.4 / Generic PETG / 0.20 mm / 5 walls / 20% infill / support off",
   "unverified": [
     "silicone hinge cyclic bending and demolding",
-    "soft teeth snap retention/force",
+    "blind-pocket soft latch snap retention/force",
     "real bit dimensions and extraction",
     "leakage of mold seams"
   ]

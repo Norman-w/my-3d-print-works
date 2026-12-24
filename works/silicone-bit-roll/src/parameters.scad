@@ -1,7 +1,7 @@
 specs=[[6.35,50,19,15]];
 target="layout";
 $fn=48;e=.01;
-panel_t=1.5;hinge_t=1.2;finger_gap=.5;clip_wall=1.8;mouth_ratio=.88;
+panel_t=1.5;hinge_t=0.8;finger_gap=.5;clip_wall=1.8;mouth_ratio=.88;
 edge=3.4;wall=1.8;segment_nom=8;tooth_gap=.25;tooth_base=2;snap_extra=.22;root_relief=.38;toe_clear=.35;tail_inset=3;
 offset_frac=0;closed_t=18.5;fold_angle=180;mold_wall=3;mold_floor=3;insert_clearance=.2;rail_h=4;
 bits=[for(s=specs,k=[1:s[3]]) [s[0],s[1],s[2]]];
@@ -28,9 +28,17 @@ function yy(p,i)=let(b=row(p)[i],g=b[3],k=b[4]) edge+block_start(g)+cw(b)/2+k*gp
 function depth(p)=edge+block_start(len(specs)-1)+block_span(len(specs)-1)+edge;
 W=2*max([for(b=bits)b[1]])+2*tail_inset+1;
 D=max(depth(0),depth(1));
-R=(closed_t-panel_t)/2;L=PI*R;Y=2*D+L;
+// Shift the hinge anchor up to the back wall near the closed midplane.
+// Short leaf bends at fixed 2mm neutral radius rather than at half box thickness.
+R=2;L=PI*R;Y=2*D+L;
+anchor_z=closed_t/2-R;
+rim_top=closed_t/2-.22;
+latch_out=2.6;
+latch_margin=3.2;
+latch_w=12;
+
 tooth_h=closed_t-2*panel_t-2*tooth_base-toe_clear;
 nx=max(3,round((W-2*wall)/segment_nom));
 ny=max(3,round((D-wall)/segment_nom));
 sx=(W-2*wall)/nx;sy=(D-wall)/ny;
-max_h=max(panel_t+tooth_base+tooth_h,max([for(b=bits)ch(b)]));
+max_h=max(closed_t/2+3.5,max([for(b=bits)ch(b)]));
