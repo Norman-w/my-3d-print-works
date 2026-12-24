@@ -11,6 +11,7 @@
 | 健康 / 设备保护 | 理疗仪线缆串联保护盒：保护控制板、线缆出线和散热区域 | [打开](works/health/therapy-cable-inline-box/README.md) | <img src="works/health/therapy-cable-inline-box/output/previews/therapy-cable-inline-box_assembly.png" alt="理疗仪线缆串联保护盒" width="180"> | [原仓库](https://github.com/Norman-w/therapy-cable-inline-box-for-physio) |
 | 浇注工具 | PU AB 胶电钻搅拌棒：Ø10 mm 夹持段、三叶轴流桨和近底搅拌结构 | [打开](works/tools/pu-mixer/README.md) | — | — |
 | 工具 / 收纳 | 卷收式硅胶批头架：C 型收口，三档夹槽试模（数字验证；整条待试配） | [打开](works/silicone-bit-roll/README.md) | <img src="works/silicone-bit-roll/output/previews/full_layout_isometric_axes.png" alt="硅胶批头卷" width="180"> | — |
+| 打印机配件 | X1 Carbon 硅胶减振脚座：低矮宽底，PETG 承压盘与 TPU 对照试样（尺寸待测） | [打开](works/x1c-silicone-feet/README.md) | <img src="works/x1c-silicone-feet/output/previews/x1c_feet_v0.1_isometric_axes.png" alt="X1C 硅胶减振脚座" width="180"> | — |
 
 > 收录标准：优先收录体量较小、生活中直接使用、以 3D 打印件为主体的作品。大型体育设备、复杂机构、电路和完整业务工程保留在原仓库，不进入这里。智能拖挂房车项目也保持在原仓库。
 
