@@ -27,7 +27,7 @@ module stud() {
     }
 }
 module strap_hole(i,z0,h){
-    translate([body_x+strap_length-strap_hole_margin-i*strap_hole_pitch,body_y/2,z0])
+    translate([body_x+first_hole_center+i*strap_hole_pitch,body_y/2,z0])
       cylinder(d=strap_hole_d,h=h);
 }
 module cast_blank() {
@@ -122,22 +122,38 @@ module rolled_piece(i){
       bit(i);
     }
 }
+module strap_ramp_slice(theta,rs){
+    r=roll_trial_radius;
+    translate([rs*sin(theta),body_y/2,r-rs*cos(theta)])
+      rotate([0,-theta,0]) cube([eps,strap_w,strap_t],center=true);
+}
+module rolled_strap(){
+    r=roll_trial_radius; a=body_x/r*180/PI;
+    rs=strap_radius;
+    color([0.14,0.69,0.55]) difference(){
+      union(){
+        // Continuous transition joins the cast root across the narrow
+        // seam, then joins the outer arc. No radial teleport at the root.
+        for(i=[0:strap_ramp_steps-1]) hull(){
+          strap_ramp_slice(a+i*strap_ramp_angle*180/PI/strap_ramp_steps,ramp_r(i));
+          strap_ramp_slice(a+(i+1)*strap_ramp_angle*180/PI/strap_ramp_steps,ramp_r(i+1));
+        }
+        ring_sheet(360-eps,360+(strap_length*buckle_design_stretch-strap_ramp_len)/rs*180/PI,rs,strap_t,strap_y,strap_w);
+      }
+      for(i=[0:strap_holes-1]){
+        t=360+((first_hole_center+i*strap_hole_pitch)*buckle_design_stretch-strap_ramp_len)/rs*180/PI;
+        translate([rs*sin(t),body_y/2,r-rs*cos(t)]) rotate([0,-t,0])
+          scale([buckle_design_stretch,1,1]) cylinder(d=strap_hole_d,h=strap_t+2,center=true);
+      }
+    }
+}
+module rolled_stud(){roll_transform(stud_x) stud();}
 module rolled_layout(){
     r=roll_trial_radius; a=body_x/r*180/PI;
     color([0.08,0.56,0.49]) ring_sheet(0,a,r,web_t,0,body_y);
     for(i=[0:bit_count-1]) rolled_piece(i);
-    color([0.08,0.56,0.49]) roll_transform(stud_x) stud();
-    // Strap shown following the outer surface; holes are shown as a
-    // simplified arc with through-holes. Verify actual stretch on cast.
-    rs=r+web_t/2+strap_t/2;
-    color([0.14,0.69,0.55]) difference(){
-      ring_sheet(a,a+strap_length/rs*180/PI,rs,strap_t,strap_y,strap_w);
-      for(i=[0:strap_holes-1]){
-        t=a+(strap_length-strap_hole_margin-i*strap_hole_pitch)/rs*180/PI;
-        translate([rs*sin(t),body_y/2,r-rs*cos(t)]) rotate([0,-t,0])
-          cylinder(d=strap_hole_d,h=strap_t+2,center=true);
-      }
-    }
+    color([0.08,0.56,0.49]) rolled_stud();
+    rolled_strap();
 }
 module rolled_pair_collision() {
     union() for(i=[0:bit_count-2],j=[i+1:bit_count-1])
@@ -162,6 +178,9 @@ else if(target=="cast") finished_cast();
 else if(target=="layout") layout();
 else if(target=="rolled") rolled_layout();
 else if(target=="rolled_collision") rolled_pair_collision();
+else if(target=="buckle_collision") intersection(){rolled_stud();rolled_strap();}
+else if(target=="strap_shell_collision") intersection(){rolled_strap();ring_sheet(0,body_x/roll_trial_radius*180/PI-0.1,roll_trial_radius,web_t,0,body_y);}
+else if(target=="strap_piece_collision") intersection(){rolled_strap();union() for(i=[0:bit_count-1]) rolled_piece(i);}
 else if(target=="actual_cavity") difference(){ union(){body_outline(0,max_h);stud();} lid_core(); }
 else if(target=="mold_collision") intersection(){tray();lid_core();}
 else if(target=="insert_collision") intersection(){tray(); union(){insert_half(0); insert_half(1);}}

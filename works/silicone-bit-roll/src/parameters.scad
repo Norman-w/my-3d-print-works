@@ -29,19 +29,40 @@ function mouth(i)=bits[i][0]*mouth_ratio;
 function clip_w(i)=bore_d(i)+2*clip_wall;
 function center_z(i)=web_t+finger_gap+corner_d(i)/2;
 function clip_h(i)=center_z(i)+bore_d(i)/2+0.25;
-function pitch(i)=ceil((corner_d(i)+3)*2)/2;
-function clip_x(i)=i==0?clip_w(0)/2+1:clip_x(i-1)+(pitch(i-1)+pitch(i))/2;
-body_x = clip_x(bit_count-1)+clip_w(bit_count-1)/2+1;
+// Opposite-facing precision bits can be packed closer while the same-side
+// pickup gaps remain twice the pitch. Keep extra clearance for larger bits.
+function pitch(i)=ceil((corner_d(i)+max(2,min(3,bits[i][0]/2)))*2)/2;
+// Odd total count has same-side end clips: provide extra seam working room.
+edge_margin = bit_count%2==1 ? 2.5 : 1;
+function clip_x(i)=i==0?clip_w(0)/2+edge_margin:clip_x(i-1)+(pitch(i-1)+pitch(i))/2;
+body_x = clip_x(bit_count-1)+clip_w(bit_count-1)/2+edge_margin;
 body_y = 2*max([for(b=bits)b[1]])-lane_overlap;
 max_h=max([for(i=[0:bit_count-1])clip_h(i)]);
 stud_x=max(5.5,clip_x(0));
 stud_y=body_y/2;
 stud_height=stud_neck_h+stud_head_h;
 mold_floor=stud_height+mold_bottom;
-roll_trial_radius=max(34,max([for(i=[0:bit_count-1])center_z(i)+corner_d(i)/2+pitch(i)]));
-strap_length=max(35,ceil((2*PI*roll_trial_radius-body_x+stud_x+strap_hole_margin+5)/10)*10);
+// One complete single-layer roll with a 1mm seam. The narrow strap wraps
+// from the final edge onto the back-side mushroom stud near the first edge.
+roll_seam_gap=3.0;
+roll_trial_radius=(body_x+roll_seam_gap)/(2*PI);
+strap_radius=roll_trial_radius+web_t/2+strap_t/2+0.05;
+// At seam the strap rises smoothly from its cast flat neutral plane onto
+// the outside of the roll. Include that genuine extra curved path length.
+strap_root_radius=roll_trial_radius+(web_t-strap_t)/2;
+strap_ramp_steps=16;
+strap_ramp_angle=roll_seam_gap/roll_trial_radius;
+function add_values(v,i=0)=i==len(v)?0:v[i]+add_values(v,i+1);
+function ramp_r(i)=strap_root_radius+(strap_radius-strap_root_radius)*i/strap_ramp_steps;
+strap_ramp_len=add_values([for(i=[0:strap_ramp_steps-1])
+ sqrt(pow(ramp_r(i),2)+pow(ramp_r(i+1),2)-2*ramp_r(i)*ramp_r(i+1)*cos(strap_ramp_angle*180/PI/strap_ramp_steps))]);
+buckle_target_distance=strap_ramp_len+strap_radius*stud_x/roll_trial_radius;
+buckle_design_stretch=1.03;
+first_hole_center=buckle_target_distance/buckle_design_stretch;
+strap_holes=4;
+strap_length=first_hole_center+(strap_holes-1)*strap_hole_pitch+strap_hole_margin;
 strap_y=(body_y-strap_w)/2;
-strap_holes=max(2,floor((strap_length-2*strap_hole_margin)/strap_hole_pitch)+1);
+
 insert_x=16;
 insert_y=16;
 insert_z=mold_floor;

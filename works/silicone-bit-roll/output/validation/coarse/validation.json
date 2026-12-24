@@ -8,32 +8,43 @@
     ]
   ],
   "dimensions": {
-    "body_x_mm": 160.23234841870823,
+    "body_x_mm": 163.23234841870823,
     "body_y_mm": 82,
-    "strap_mm": 80,
-    "outer_x_mm": 246.23234841870823,
+    "strap_mm": 49.78571455353803,
+    "outer_x_mm": 219.01806297224624,
     "outer_y_mm": 88,
-    "roll_radius_mm": 34
+    "roll_radius_mm": 26.456699952611626,
+    "seam_gap_mm": 3.0,
+    "edge_margin_mm": 2.5,
+    "strap_radius_mm": 29.106699952611624,
+    "outer_shell_d_mm": 55.31339990522325,
+    "first_hole_mm": 12.78571455353803,
+    "buckle_target_path_mm": 13.169285990144171,
+    "strap_root_ramp_mm": 4.240166035730664,
+    "buckle_target_stretch_pct": 3.0,
+    "buckle_hole_center_alignment_mm": 0.0,
+    "measured_rolled_caliper_mm": 60.460060476899955,
+    "outer_caliper_radial_estimate_mm": 60.31339990522325
   },
   "meshes": {
     "tray": {
-      "triangles": 88,
+      "triangles": 84,
       "connected_components": 1,
       "watertight": true,
-      "volume_mm3": 151227.5474992133,
+      "volume_mm3": 146556.88130755594,
       "size_mm": [
-        246.2323455810547,
+        219.01806640625,
         88.0,
         19.932348251342773
       ]
     },
     "lid": {
-      "triangles": 10576,
+      "triangles": 10000,
       "connected_components": 1,
       "watertight": true,
-      "volume_mm3": 179156.75256917224,
+      "volume_mm3": 176210.9674757326,
       "size_mm": [
-        246.2323455810547,
+        219.01806640625,
         88.00999999977648,
         15.932348251342773
       ]
@@ -61,12 +72,12 @@
       ]
     },
     "cast": {
-      "triangles": 4436,
+      "triangles": 3848,
       "connected_components": 1,
       "watertight": true,
-      "volume_mm3": 52200.91620025838,
+      "volume_mm3": 51771.379459776865,
       "size_mm": [
-        240.2323455810547,
+        213.01806640625,
         82.0,
         16.932348251342773
       ]
@@ -75,77 +86,89 @@
   "collision": {
     "mold_collision": "empty",
     "insert_collision": "empty",
-    "rolled_collision": "empty (nominal rigid pieces, not silicone mechanics)"
+    "rolled_collision": "empty",
+    "buckle_collision": "empty",
+    "strap_piece_collision": "empty",
+    "strap_shell_collision": "empty"
+  },
+  "buckle_fit": {
+    "neck_d_mm": 4.7,
+    "hole_d_mm": 5.0,
+    "head_d_mm": 7.2,
+    "neck_h_mm": 3.0,
+    "strap_t_mm": 2.8,
+    "expected_radial_clearance_mm": 0.15,
+    "fit_scope": "geometric target, physical elastic preload and tear strength unverified"
   },
   "slice_check": {
     "error_string": "Success.",
     "layer_height": 0.20000000298023224,
-    "peak_rss_mb": 434.0625,
+    "peak_rss_mb": 406.5,
     "plate_index": 0,
     "return_code": 0,
     "sliced_plates": [
       {
         "feature_type_times": {
-          "Bottom surface": 899.8164672851562,
-          "Bridge": 1380.3609619140625,
-          "Custom": 35.800785064697266,
-          "Gap infill": 465.51861572265625,
-          "Inner wall": 6189.44580078125,
-          "Internal solid infill": 4128.83642578125,
-          "Outer wall": 2045.9832763671875,
-          "Overhang wall": 6.713541030883789,
-          "Sparse infill": 3964.40576171875,
-          "Top surface": 918.642822265625,
-          "Travel": 1524.6986083984375,
-          "Undefined": 1508.965576171875
+          "Bottom surface": 870.699951171875,
+          "Bridge": 1345.1883544921875,
+          "Custom": 35.793479919433594,
+          "Gap infill": 437.5675354003906,
+          "Inner wall": 6012.77001953125,
+          "Internal solid infill": 4041.539794921875,
+          "Outer wall": 1959.86474609375,
+          "Overhang wall": 5.668893814086914,
+          "Sparse infill": 3890.276123046875,
+          "Top surface": 887.6713256835938,
+          "Travel": 1483.35546875,
+          "Undefined": 1467.6387939453125
         },
         "filament_change_times": 0,
         "filaments": [
           {
             "filament_id": "GFG99",
             "id": 1,
-            "main_used_g": 219.74424743652344,
-            "total_used_g": 219.74424743652344
+            "main_used_g": 213.3287353515625,
+            "total_used_g": 213.3287353515625
           }
         ],
         "id": 1,
         "layer_filament_change": 0,
-        "main_predication": 21524.705078125,
+        "main_predication": 20935.0703125,
         "obj_cached_cnt": 0,
         "objects": [
           {
             "bbox": {
               "depth": 88.00999450683594,
               "height": 15.932348251342773,
-              "width": 246.2323455810547,
-              "x": 4.8838300704956055,
+              "width": 219.01806640625,
+              "x": 18.490970611572266,
               "y": 128.9949951171875,
               "z": 4.328613023574235e-09
             },
             "id": 5,
             "name": "lid.stl",
-            "triangle_count": 10576
+            "triangle_count": 10000
           },
           {
             "bbox": {
               "depth": 88.0,
               "height": 19.932348251342773,
-              "width": 246.2323455810547,
-              "x": 4.8838300704956055,
+              "width": 219.01806640625,
+              "x": 18.490970611572266,
               "y": 38.99501037597656,
               "z": 4.3286139117526545e-09
             },
             "id": 9,
             "name": "tray.stl",
-            "triangle_count": 88
+            "triangle_count": 84
           },
           {
             "bbox": {
-              "depth": 7.999997138977051,
+              "depth": 16.97056007385254,
               "height": 8.0,
-              "width": 16.00000762939453,
-              "x": 183.4987030029297,
-              "y": 123.99500274658203,
+              "width": 16.970561981201172,
+              "x": 193.85025024414062,
+              "y": 121.44133758544922,
               "z": 0.0
             },
             "id": 13,
@@ -154,11 +177,11 @@
           },
           {
             "bbox": {
-              "depth": 16.000003814697266,
+              "depth": 16.970565795898438,
               "height": 8.0,
-              "width": 7.999997615814209,
-              "x": 201.49867248535156,
-              "y": 123.6449966430664,
+              "width": 16.970563888549805,
+              "x": 202.25350952148438,
+              "y": 115.70252227783203,
               "z": 0.0
             },
             "id": 17,
@@ -167,34 +190,34 @@
           }
         ],
         "times": {
-          "conflict_check_time": 170,
-          "detect_overhangs_time": 14,
-          "export_gcode_time": 2048,
+          "conflict_check_time": 227,
+          "detect_overhangs_time": 13,
+          "export_gcode_time": 1941,
           "flush_plan_time": 0,
-          "generate_support_material_time": 78,
-          "infill_generate_time": 475,
-          "infill_time": 1881,
+          "generate_support_material_time": 80,
+          "infill_generate_time": 516,
+          "infill_time": 2216,
           "ironing_time": 0,
-          "make_perimeters_time": 1112,
+          "make_perimeters_time": 600,
           "multifilament_segment_2d_time": 0,
-          "other_slice_time": 3,
-          "prepare_infill_time": 1406,
+          "other_slice_time": 2,
+          "prepare_infill_time": 1700,
           "region_split_time": 0,
           "skirt_brim_time": 0,
-          "slice_layers_time": 120,
-          "sliced_time": 5406,
-          "sliced_time_with_cache": 2048,
+          "slice_layers_time": 83,
+          "sliced_time": 5166,
+          "sliced_time_with_cache": 1941,
           "support_detect_time": 0,
           "support_interface_time": 0,
           "support_normal_generate_time": 0,
           "support_toolpath_time": 0,
           "support_tree_generate_time": 0,
-          "toolpath_time": 93,
-          "wall_time": 992,
-          "wipe_tower_time": 5
+          "toolpath_time": 82,
+          "wall_time": 517,
+          "wipe_tower_time": 4
         },
-        "total_predication": 21544.7421875,
-        "triangle_count": 11088,
+        "total_predication": 20955.1171875,
+        "triangle_count": 10508,
         "warning_message": ""
       }
     ],
@@ -203,7 +226,7 @@
       "export_3mf_time": 0,
       "export_slicedata_time": 0,
       "export_time": 0,
-      "import_time": 22,
+      "import_time": 23,
       "load_slicedata_time": 0,
       "prepare_time": 25
     },
