@@ -1,0 +1,231 @@
+{
+  "specs": [
+    [
+      6.35,
+      50,
+      19,
+      15
+    ]
+  ],
+  "dimensions": {
+    "body_x_mm": 160.23234841870823,
+    "body_y_mm": 82,
+    "strap_mm": 80,
+    "outer_x_mm": 246.23234841870823,
+    "outer_y_mm": 88,
+    "roll_radius_mm": 34
+  },
+  "meshes": {
+    "tray": {
+      "triangles": 88,
+      "connected_components": 1,
+      "watertight": true,
+      "volume_mm3": 151227.5474992133,
+      "size_mm": [
+        246.2323455810547,
+        88.0,
+        19.932348251342773
+      ]
+    },
+    "lid": {
+      "triangles": 10576,
+      "connected_components": 1,
+      "watertight": true,
+      "volume_mm3": 179156.75256917224,
+      "size_mm": [
+        246.2323455810547,
+        88.00999999977648,
+        15.932348251342773
+      ]
+    },
+    "insert_left": {
+      "triangles": 212,
+      "connected_components": 1,
+      "watertight": true,
+      "volume_mm3": 962.739291792342,
+      "size_mm": [
+        8.0,
+        16.0,
+        8.0
+      ]
+    },
+    "insert_right": {
+      "triangles": 212,
+      "connected_components": 1,
+      "watertight": true,
+      "volume_mm3": 962.7392916428859,
+      "size_mm": [
+        8.0,
+        16.0,
+        8.0
+      ]
+    },
+    "cast": {
+      "triangles": 4436,
+      "connected_components": 1,
+      "watertight": true,
+      "volume_mm3": 52200.91620025838,
+      "size_mm": [
+        240.2323455810547,
+        82.0,
+        16.932348251342773
+      ]
+    }
+  },
+  "collision": {
+    "mold_collision": "empty",
+    "insert_collision": "empty",
+    "rolled_collision": "empty (nominal rigid pieces, not silicone mechanics)"
+  },
+  "slice_check": {
+    "error_string": "Success.",
+    "layer_height": 0.20000000298023224,
+    "peak_rss_mb": 434.0625,
+    "plate_index": 0,
+    "return_code": 0,
+    "sliced_plates": [
+      {
+        "feature_type_times": {
+          "Bottom surface": 899.8164672851562,
+          "Bridge": 1380.3609619140625,
+          "Custom": 35.800785064697266,
+          "Gap infill": 465.51861572265625,
+          "Inner wall": 6189.44580078125,
+          "Internal solid infill": 4128.83642578125,
+          "Outer wall": 2045.9832763671875,
+          "Overhang wall": 6.713541030883789,
+          "Sparse infill": 3964.40576171875,
+          "Top surface": 918.642822265625,
+          "Travel": 1524.6986083984375,
+          "Undefined": 1508.965576171875
+        },
+        "filament_change_times": 0,
+        "filaments": [
+          {
+            "filament_id": "GFG99",
+            "id": 1,
+            "main_used_g": 219.74424743652344,
+            "total_used_g": 219.74424743652344
+          }
+        ],
+        "id": 1,
+        "layer_filament_change": 0,
+        "main_predication": 21524.705078125,
+        "obj_cached_cnt": 0,
+        "objects": [
+          {
+            "bbox": {
+              "depth": 88.00999450683594,
+              "height": 15.932348251342773,
+              "width": 246.2323455810547,
+              "x": 4.8838300704956055,
+              "y": 128.9949951171875,
+              "z": 4.328613023574235e-09
+            },
+            "id": 5,
+            "name": "lid.stl",
+            "triangle_count": 10576
+          },
+          {
+            "bbox": {
+              "depth": 88.0,
+              "height": 19.932348251342773,
+              "width": 246.2323455810547,
+              "x": 4.8838300704956055,
+              "y": 38.99501037597656,
+              "z": 4.3286139117526545e-09
+            },
+            "id": 9,
+            "name": "tray.stl",
+            "triangle_count": 88
+          },
+          {
+            "bbox": {
+              "depth": 7.999997138977051,
+              "height": 8.0,
+              "width": 16.00000762939453,
+              "x": 183.4987030029297,
+              "y": 123.99500274658203,
+              "z": 0.0
+            },
+            "id": 13,
+            "name": "insert_left.stl",
+            "triangle_count": 212
+          },
+          {
+            "bbox": {
+              "depth": 16.000003814697266,
+              "height": 8.0,
+              "width": 7.999997615814209,
+              "x": 201.49867248535156,
+              "y": 123.6449966430664,
+              "z": 0.0
+            },
+            "id": 17,
+            "name": "insert_right.stl",
+            "triangle_count": 212
+          }
+        ],
+        "times": {
+          "conflict_check_time": 170,
+          "detect_overhangs_time": 14,
+          "export_gcode_time": 2048,
+          "flush_plan_time": 0,
+          "generate_support_material_time": 78,
+          "infill_generate_time": 475,
+          "infill_time": 1881,
+          "ironing_time": 0,
+          "make_perimeters_time": 1112,
+          "multifilament_segment_2d_time": 0,
+          "other_slice_time": 3,
+          "prepare_infill_time": 1406,
+          "region_split_time": 0,
+          "skirt_brim_time": 0,
+          "slice_layers_time": 120,
+          "sliced_time": 5406,
+          "sliced_time_with_cache": 2048,
+          "support_detect_time": 0,
+          "support_interface_time": 0,
+          "support_normal_generate_time": 0,
+          "support_toolpath_time": 0,
+          "support_tree_generate_time": 0,
+          "toolpath_time": 93,
+          "wall_time": 992,
+          "wipe_tower_time": 5
+        },
+        "total_predication": 21544.7421875,
+        "triangle_count": 11088,
+        "warning_message": ""
+      }
+    ],
+    "sparse_infill_density": 20.0,
+    "times": {
+      "export_3mf_time": 0,
+      "export_slicedata_time": 0,
+      "export_time": 0,
+      "import_time": 22,
+      "load_slicedata_time": 0,
+      "prepare_time": 25
+    },
+    "upward_compatible_machine": [
+      "Bambu Lab P1S 0.4 nozzle",
+      "Bambu Lab P1P 0.4 nozzle",
+      "Bambu Lab X1 0.4 nozzle",
+      "Bambu Lab X1E 0.4 nozzle",
+      "Bambu Lab A1 0.4 nozzle",
+      "Bambu Lab H2D 0.4 nozzle",
+      "Bambu Lab H2D Pro 0.4 nozzle",
+      "Bambu Lab H2S 0.4 nozzle",
+      "Bambu Lab P2S 0.4 nozzle",
+      "Bambu Lab H2C 0.4 nozzle",
+      "Bambu Lab X2D 0.4 nozzle",
+      "Bambu Lab A2L 0.4 nozzle",
+      "Bambu Lab H3C 0.4 nozzle",
+      "Bambu Lab P3C 0.4 nozzle"
+    ],
+    "wall_loops": 5
+  },
+  "plate_count": 1,
+  "objects": 4,
+  "profile": "X1C 0.4 / Generic PETG / 0.20 mm / 5 walls / 20% infill / support off"
+}

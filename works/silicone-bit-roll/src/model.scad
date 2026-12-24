@@ -1,117 +1,168 @@
 include <parameters.scad>
+target="assembly";
+assert(bit_count>=2 && bit_count<=80,"bit_count out of range");
+for(s=specs) {
+ assert(s[0]>=3 && s[0]<=12 && s[3]>=1 && s[3]==floor(s[3]),"invalid bit_af/count");
+ assert(s[2]>=8 && s[2]<=s[1]-8 && s[1]<=100,"invalid lengths");
+ assert(body_y>=2*s[2]+s[0]/cos(30),"opposing tips/grips overlap");
+}
 
-// X along roll strip, Y along bit shanks, Z upward. Cast part datum Z=0.
-target = "trial_assembly";
-trial_w = len(trial_mouths)*pitch;
-trial_y = grip_length;
-module clip_outer(x, y=0) {
-    translate([x-clip_w/2,y,web_t-eps]) cube([clip_w,grip_length,clip_h-web_t+eps]);
+module body_outline(z0,h,pad=0){
+    translate([-pad,-pad,z0]) cube([body_x+2*pad,body_y+2*pad,h]);
+    translate([body_x-eps,strap_y-pad,z0]) cube([strap_length+pad+eps,strap_w+2*pad,h]);
 }
-module c_core(x, y, mouth, h=grip_length, extend=0) {
-    translate([x,y,center_z]) rotate([-90,0,0]) cylinder(d=bore_d,h=h);
-    translate([x-mouth/2,y,center_z]) cube([mouth,h,clip_h-center_z+extend]);
+function clip_y(i)=i%2==0?0:body_y-bits[i][2];
+module clip_block(i) {
+    translate([clip_x(i)-clip_w(i)/2,clip_y(i),web_t-eps]) cube([clip_w(i),bits[i][2],clip_h(i)-web_t+eps]);
 }
-module trial_blank() {
+module clip_core(i, y_margin=0, extra_z=0) {
+    x=clip_x(i); y=clip_y(i)+y_margin;
+    translate([x,y,center_z(i)]) rotate([-90,0,0]) cylinder(d=bore_d(i),h=bits[i][2]-2*y_margin);
+    translate([x-mouth(i)/2,y,center_z(i)]) cube([mouth(i),bits[i][2]-2*y_margin,clip_h(i)-center_z(i)+extra_z]);
+}
+module stud() {
+    translate([stud_x,stud_y,eps]) rotate([180,0,0]) {
+      cylinder(d=stud_neck_d,h=stud_neck_h+eps);
+      translate([0,0,stud_neck_h]) cylinder(d1=stud_d,d2=stud_d-1,h=stud_head_h+eps);
+    }
+}
+module strap_hole(i,z0,h){
+    translate([body_x+strap_length-strap_hole_margin-i*strap_hole_pitch,body_y/2,z0])
+      cylinder(d=strap_hole_d,h=h);
+}
+module cast_blank() {
     union(){
-        cube([trial_w,trial_y,web_t]);
-        for(i=[0:len(trial_mouths)-1]) clip_outer((i+0.5)*pitch);
+        cube([body_x,body_y,web_t]);
+        for(i=[0:bit_count-1]) clip_block(i);
+        translate([body_x-eps,strap_y,0]) cube([strap_length+eps,strap_w,strap_t]);
     }
 }
-module trial_cast() {
-    difference() {
-        trial_blank();
-        for(i=[0:len(trial_mouths)-1])
-            c_core((i+.5)*pitch,-eps,trial_mouths[i],trial_y+2*eps,eps);
+module finished_cast(){
+    difference(){
+        union() {cast_blank();stud();}
+        for(i=[0:bit_count-1]) clip_core(i,-eps,eps);
+        for(i=[0:strap_holes-1]) strap_hole(i,-eps,strap_t+2*eps);
     }
 }
-module mold_tray() {
-    difference() {
-        translate([-mold_wall,-mold_wall,-mold_floor])
-            cube([trial_w+2*mold_wall,trial_y+2*mold_wall,clip_h+mold_floor]);
-        translate([0,0,0]) cube([trial_w,trial_y,clip_h+eps]);
+module insert_block(){
+    translate([stud_x-insert_x/2,stud_y-insert_y/2,-insert_z])
+      cube([insert_x,insert_y,insert_z]);
+}
+module insert_half(side=0){
+    intersection(){
+      difference(){insert_block();stud();}
+      translate([stud_x+(side==0?-insert_x/2:0),stud_y-insert_y/2,-insert_z])
+        cube([insert_x/2,insert_y,insert_z]);
     }
 }
-module mold_comb() {
-    union() {
-        for(i=[0:len(trial_mouths)-1])
-            c_core((i+.5)*pitch,insert_clearance,trial_mouths[i],trial_y-2*insert_clearance,core_rail_h);
-        // Above the parting plane extend the stem to join both rails.
-        for(i=[0:len(trial_mouths)-1])
-            translate([(i+.5)*pitch-trial_mouths[i]/2,-eps,clip_h])
-                cube([trial_mouths[i],trial_y+2*eps,core_rail_h]);
-        // Filler bars leave a 2.4 mm flexible web between the raised clips.
-        // Each removable bar is open above the tray and joins the two end rails.
-        gx=(pitch-clip_w)/2;
-        for(i=[0:len(trial_mouths)]) {
-            x = i==0 ? 0 : i*pitch-gx;
-            w = (i==0 || i==len(trial_mouths)) ? gx : 2*gx;
-            cx=x+(i==0?insert_clearance:0);
-            cw=w-((i==0 || i==len(trial_mouths))?insert_clearance:0);
-            translate([cx,insert_clearance,web_t]) cube([cw,trial_y-2*insert_clearance,clip_h+core_rail_h-web_t]);
-            translate([cx,-eps,clip_h]) cube([cw,trial_y+2*eps,core_rail_h]);
-        }
-        for(y=[-mold_wall,trial_y]) translate([-mold_wall,y,clip_h])
-            cube([trial_w+2*mold_wall,mold_wall,core_rail_h]);
-        // Locators outside wetted region: stepped lips with 0.3mm side play.
-        for(side=[0,1]) for(y=[-mold_wall,trial_y]) {
-           x=side==0 ? -mold_wall-locator_clearance-2 : trial_w+mold_wall+locator_clearance;
-           translate([x,y,clip_h-3]) cube([2,mold_wall,core_rail_h+3]);
-           translate([side==0 ? x : x-locator_clearance-eps,y,clip_h])
-              cube([2+locator_clearance+eps,mold_wall,core_rail_h]);
-        }
-        for(side=[0,1]) {
-           y=side==0 ? -mold_wall-locator_clearance-2 : trial_y+mold_wall+locator_clearance;
-           translate([-mold_wall,y,clip_h-3]) cube([trial_w+2*mold_wall,2,core_rail_h+3]);
-           translate([-mold_wall,side==0 ? y : y-locator_clearance-eps,clip_h])
-              cube([trial_w+2*mold_wall,2+locator_clearance+eps,core_rail_h]);
-        }
+module tray(){
+    difference(){
+      body_outline(-mold_floor,max_h+mold_floor,mold_wall);
+      body_outline(0,max_h+eps);
+      translate([stud_x-insert_x/2-insert_clearance/2,stud_y-insert_y/2-insert_clearance/2,-mold_floor-eps])
+        cube([insert_x+insert_clearance,insert_y+insert_clearance,mold_floor+eps]);
     }
 }
-module bit(x,y,flip=false){
-    // Only representative shank, not a specific bit profile.
-    color([0.56,0.61,0.66]) translate([x,y,center_z])
-        rotate([flip?90:-90,0,0]) union(){
-            cylinder(d=bit_af/cos(30),h=bit_length-7,$fn=6);
-            translate([0,0,bit_length-7]) cylinder(d1=bit_af,d2=3,h=7);
+module lid_core(){
+    difference(){
+      union(){
+        difference(){
+          union(){
+            translate([insert_clearance,insert_clearance,0])
+              cube([body_x-2*insert_clearance,body_y-2*insert_clearance,max_h+rail_h]);
+            translate([body_x-insert_clearance-2*eps,strap_y+insert_clearance,0])
+              cube([strap_length+2*eps,strap_w-2*insert_clearance,max_h+rail_h]);
+          }
+          cast_blank();
         }
-}
-module trial_assembly() {
-    color([0.78,0.83,0.9]) mold_tray();
-    color([0.92,0.62,0.14]) translate([0,0,16]) mold_comb();
-    color([0.09,0.55,0.47]) translate([trial_w+15,0,-mold_floor]) trial_cast();
-    for(i=[0:len(trial_mouths)-2])
-        translate([trial_w+15,0,-mold_floor]) bit((i+.5)*pitch,0);
-}
-module full_layout() {
-    // Alternating axial polarity; both clip rows staggered in X.
-    // For non-overlap and finger pinching, exposed ends lie on opposite sides.
-    // Not yet released for casting. Count and width are example values.
-    roll_y = 26;
-    roll_x = pitch*roll_count;
-    color([0.1,0.54,0.45]) difference(){
-        union(){
-            cube([roll_x,roll_y,web_t]);
-            for(i=[0:roll_count-1])
-                clip_outer((i+.5)*pitch,i%2==0?0:roll_y-grip_length);
-            translate([roll_x-eps,(roll_y-strap_w)/2,0])
-                cube([strap_length+eps,strap_w,strap_t]);
-            translate([pitch/2,roll_y/2,eps]) rotate([180,0,0]) {
-                cylinder(d=stud_neck_d,h=3);
-                translate([0,0,3-eps]) cylinder(d1=stud_d,d2=stud_d-1,h=2);
-            }
-        }
-        for(i=[0:roll_count-1])
-            c_core((i+.5)*pitch,(i%2==0?0:roll_y-grip_length)-eps,trial_mouths[1],grip_length+2*eps,eps);
-        for (i=[0:strap_hole_count-1]) translate([roll_x+strap_length-strap_hole_margin-i*strap_hole_pitch,roll_y/2,-eps])
-            cylinder(d=strap_hole_d,h=strap_t+2*eps);
+        for(i=[0:bit_count-1])
+          clip_core(i,insert_clearance,max_h-clip_h(i)+rail_h);
+        // Perimeter flange sits on tray rim, above cast.
+        for(y=[-mold_wall,body_y-insert_clearance]) translate([-mold_wall,y,max_h])
+            cube([body_x+2*mold_wall,mold_wall+insert_clearance+eps,rail_h]);
+        translate([body_x-eps,strap_y-mold_wall,max_h])
+           cube([strap_length+mold_wall+eps,mold_wall+insert_clearance+eps,rail_h]);
+        translate([body_x-eps,strap_y+strap_w-insert_clearance,max_h])
+           cube([strap_length+mold_wall+eps,mold_wall+insert_clearance+eps,rail_h]);
+        for(i=[0:strap_holes-1]) strap_hole(i,0,strap_t+eps);
+      }
+      // Each raised lip has a vent at both ends. Central sheet and strap
+      // also have witness vents. Remove thin cast flash/vent nubs.
+      for(i=[0:bit_count-1],sy=[2,bits[i][2]-2],sx=[-1,1])
+        translate([clip_x(i)+sx*(clip_w(i)+mouth(i))/4,clip_y(i)+sy,clip_h(i)-eps])
+           cylinder(d=1.6,h=max_h+rail_h-clip_h(i)+2*eps,$fn=20);
+      for(x=[15:25:body_x-8]) translate([x,body_y/2,web_t-eps])
+           cylinder(d=1.6,h=max_h+rail_h-web_t+2*eps,$fn=20);
+      translate([body_x+strap_length/2,strap_y+2.0,strap_t-eps])
+           cylinder(d=1.6,h=max_h+rail_h-strap_t+2*eps,$fn=20);
     }
-    for(i=[0:roll_count-1])
-        bit((i+.5)*pitch,i%2==0?grip_length:roll_y-grip_length,i%2==0);
 }
-if(target=="trial_tray") translate([mold_wall,mold_wall,mold_floor]) mold_tray();
-else if(target=="trial_comb") translate([0,0,clip_h+core_rail_h]) rotate([180,0,0]) mold_comb();
-else if(target=="trial_cast") trial_cast();
-else if(target=="actual_cavity") difference(){ cube([trial_w,trial_y,clip_h]); mold_comb(); }
-else if(target=="mold_collision") intersection(){mold_comb();mold_tray();}
-else if(target=="full_layout") full_layout();
-else trial_assembly();
+module bit(i){
+    x=clip_x(i); y=i%2==0?0:body_y;
+    color([0.62,0.67,0.72]) translate([x,y,center_z(i)]) rotate([i%2==0?-90:90,0,0]) {
+        cylinder(d=corner_d(i),h=bits[i][1]-7,$fn=6);
+        translate([0,0,bits[i][1]-7]) cylinder(d1=bits[i][0],d2=bits[i][0]*.4,h=7);
+    }
+}
+// Neutral-line roll visualization: rigid sections on nominal circle, flexible
+// web represented as an annulus; this is not a silicone mechanics simulation.
+module roll_transform(x){
+    r=roll_trial_radius; theta=x/r*180/PI;
+    translate([r*sin(theta),0,r*(1-cos(theta))])
+      rotate([0,-theta,0]) translate([-x,0,-web_t/2]) children();
+}
+module ring_sheet(a0,a1,r,t,y,w) {
+    translate([0,y+w,roll_trial_radius]) rotate([0,90,0]) rotate([90,0,0])
+      rotate([0,0,a0]) rotate_extrude(angle=a1-a0,$fn=160)
+        translate([r-t/2,0]) square([t,w]);
+}
+module rolled_piece(i){
+    roll_transform(clip_x(i)) {
+      color([0.08,0.56,0.49]) difference(){clip_block(i);clip_core(i,-eps,eps);}
+      bit(i);
+    }
+}
+module rolled_layout(){
+    r=roll_trial_radius; a=body_x/r*180/PI;
+    color([0.08,0.56,0.49]) ring_sheet(0,a,r,web_t,0,body_y);
+    for(i=[0:bit_count-1]) rolled_piece(i);
+    color([0.08,0.56,0.49]) roll_transform(stud_x) stud();
+    // Strap shown following the outer surface; holes are shown as a
+    // simplified arc with through-holes. Verify actual stretch on cast.
+    rs=r+web_t/2+strap_t/2;
+    color([0.14,0.69,0.55]) difference(){
+      ring_sheet(a,a+strap_length/rs*180/PI,rs,strap_t,strap_y,strap_w);
+      for(i=[0:strap_holes-1]){
+        t=a+(strap_length-strap_hole_margin-i*strap_hole_pitch)/rs*180/PI;
+        translate([rs*sin(t),body_y/2,r-rs*cos(t)]) rotate([0,-t,0])
+          cylinder(d=strap_hole_d,h=strap_t+2,center=true);
+      }
+    }
+}
+module rolled_pair_collision() {
+    union() for(i=[0:bit_count-2],j=[i+1:bit_count-1])
+      intersection(){rolled_piece(i);rolled_piece(j);}
+}
+module layout(){
+    color([0.08,0.56,0.49]) finished_cast();
+    for(i=[0:bit_count-1]) if(i!=2) bit(i);
+}
+module assembly(){
+    color([0.7,0.75,0.83]) tray();
+    color("silver") insert_half(0);
+    color("lightblue") insert_half(1);
+    color([0.91,0.65,0.15]) translate([0,0,26]) lid_core();
+    translate([0,body_y+15,-mold_floor]) layout();
+}
+if(target=="tray") translate([mold_wall,mold_wall,mold_floor]) tray();
+else if(target=="lid") translate([mold_wall,body_y+mold_wall,max_h+rail_h]) rotate([180,0,0]) lid_core();
+else if(target=="insert_left") translate([-stud_x+insert_x/2,-stud_y+insert_y/2,insert_z]) insert_half(0);
+else if(target=="insert_right") translate([-stud_x,-stud_y+insert_y/2,insert_z]) insert_half(1);
+else if(target=="cast") finished_cast();
+else if(target=="layout") layout();
+else if(target=="rolled") rolled_layout();
+else if(target=="rolled_collision") rolled_pair_collision();
+else if(target=="actual_cavity") difference(){ union(){body_outline(0,max_h);stud();} lid_core(); }
+else if(target=="mold_collision") intersection(){tray();lid_core();}
+else if(target=="insert_collision") intersection(){tray(); union(){insert_half(0); insert_half(1);}}
+else assembly();
