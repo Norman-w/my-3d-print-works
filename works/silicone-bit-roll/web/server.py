@@ -12,7 +12,7 @@ JOBS.mkdir(mode=0o700,exist_ok=True)
 TOKEN=secrets.token_urlsafe(16)
 LOCK=threading.Lock()
 ACCESS=None
-ALLOWED={'bit_roll_mold.3mf':'application/vnd.ms-package.3dmanufacturing-3dmodel+xml','layout.png':'image/png','assembly.png':'image/png','rolled.png':'image/png','plate.png':'image/png','validation.json':'application/json'}
+ALLOWED={'bit_roll_mold.3mf':'application/vnd.ms-package.3dmanufacturing-3dmodel+xml','layout.png':'image/png','assembly.png':'image/png','rolled.png':'image/png','closed_inspection.png':'image/png','plate.png':'image/png','validation.json':'application/json'}
 class Handler(BaseHTTPRequestHandler):
     def send(self,status,data,typ,extra={}):
         self.send_response(status);self.send_header('Content-Type',typ);self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store')

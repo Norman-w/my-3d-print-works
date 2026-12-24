@@ -16,40 +16,50 @@ def validate_specs(specs):
     if not 2<=sum(x[3] for x in result)<=80:raise ValueError("全部数量2–80")
     return result
 
-def dimensions(specs):
-    bits=[(af,l,g) for af,l,g,n in specs for _ in range(n)]
-    corners=[af/math.cos(math.pi/6) for af,l,g in bits]
-    widths=[d-0.1+4 for d in corners]
-    pitches=[math.ceil((d+max(2,min(3,b[0]/2)))*2)/2 for d,b in zip(corners,bits)]
-    edge=2.5 if len(bits)%2 else 1
-    body_x=widths[0]/2+edge+sum((a+b)/2 for a,b in zip(pitches,pitches[1:]))+widths[-1]/2+edge
-    body_y=2*max(b[1] for b in bits)-18
-    if body_y<2*max(b[2] for b in bits)+max(corners):raise ValueError("两排夹持区过近；请缩短夹持长度")
-    center_z=[4.4+d/2 for d in corners]
-    seam=3.0
-    radius=(body_x+seam)/(2*math.pi)
-    stud_x=max(5.5,widths[0]/2+edge)
-    strap_radius=radius+2.65
-    root_radius=radius-0.2
-    radii=[root_radius+(strap_radius-root_radius)*i/16 for i in range(17)]
-    ramp=sum(math.sqrt(a*a+b*b-2*a*b*math.cos(seam/radius/16)) for a,b in zip(radii,radii[1:]))
-    target_distance=ramp+strap_radius*stud_x/radius
-    first=target_distance/1.03
-    strap=first+30+7
-    if radius<=max(center_z)+max(corners)/2:raise ValueError('数量太少，闭合半径不足以容纳实际批头；不能一圈闭合。')
-    if first<5.0:raise ValueError('第一扣孔离绑带根部过近，不能安全生成。')
-    outer=[body_x+strap+6,body_y+6]
-    # Allow 4mm edge margin (nominal 256x256). Arrangement and slicing still checked.
-    if max(outer)>250:raise ValueError(f"该完整模具{outer[0]:.1f}×{outer[1]:.1f}mm超过X1C单盘250mm有效设计边界，无法不拆模一体浇注。请减少数量、分成独立硅胶卷，或另行设计经验证的密封拼接模具；不缩间距。")
-    return {'body_x_mm':body_x,'body_y_mm':body_y,'strap_mm':strap,'outer_x_mm':outer[0],'outer_y_mm':outer[1],'roll_radius_mm':radius,'seam_gap_mm':seam,'edge_margin_mm':edge,'strap_radius_mm':strap_radius,'outer_shell_d_mm':2*radius+2.4,'outer_caliper_radial_estimate_mm':2*radius+2.4+5,'first_hole_mm':first,'buckle_target_path_mm':target_distance,'strap_root_ramp_mm':ramp,'buckle_target_stretch_pct':3.0,'buckle_hole_center_alignment_mm':0.0}
+def dimensions(specs,thickness=None):
+    specs=validate_specs(specs)
+    min_af=min(b[0] for b in specs)
+    group_rows=[];start=0;extra=0
+    for g,(af,length,grip,n) in enumerate(specs):
+        d=af/math.cos(math.pi/6);bore=d-.1;cw=bore+3.6
+        escape=af>min_af+.5
+        pitch=cw+.8 if escape else (bore+1.8)/2
+        lanes=math.ceil(n/2);span=cw+(lanes-1)*pitch
+        counts=[n//2+(n%2==1 and extra%2==p) for p in [0,1]]
+        group_rows.append({'af':af,'length':length,'grip':grip,'escape':escape,'width':cw,
+           'pitch':pitch,'start':start,'counts':counts,'centers':[3.4+start+cw/2+k*pitch for k in range(lanes)]})
+        start+=span+1.2;extra+=n%2
+    W=2*max(b[1] for b in specs)+7
+    D=start-1.2+6.8
+    normal_top=max(2+b[0]/math.cos(math.pi/6) for b in specs if b[0]<=min_af+.5)
+    large_top=max([2+b[0]/math.cos(math.pi/6) for b in specs if b[0]>min_af+.5] or [0])
+    T=thickness if thickness is not None else math.ceil(max(2*normal_top-.2,large_top+1.5+.6)*2)/2
+    R=(T-1.5)/2;L=math.pi*R
+    Y=2*D+L;outer=[W+6,Y+6]
+    if max(outer)>250:raise ValueError(f"完整模具{outer[0]:.1f}×{outer[1]:.1f}mm超过单盘250mm有效边界；不缩小槽壁或改为错误拼模。请减少分组容量。")
+    return {'panel_width_mm':W,'panel_depth_mm':D,'hinge_length_mm':L,'hinge_radius_mm':R,
+            'hinge_t_mm':1.2,'hinge_nominal_surface_strain_pct':100*1.2/(2*R),
+            'closed_thickness_mm':T,'closed_width_mm':W,'closed_depth_mm':D+R+.6,
+            'outer_x_mm':outer[0],'outer_y_mm':outer[1],'oversize_back_clearance_mm':T-1.5-large_top if large_top else None,
+            'groups':group_rows}
 
 def run(args,timeout=180):
     p=subprocess.run([str(a) for a in args],capture_output=True,text=True,timeout=timeout,cwd=ROOT)
     if p.returncode:raise RuntimeError(f"{pathlib.Path(str(args[0])).name}: {(p.stderr+p.stdout)[-3500:]}")
     return p.stdout+p.stderr
 
-def render(specs,target,dest):
-    run(['openscad','--hardwarnings','--export-format','binstl','-D','specs='+json.dumps(specs,separators=(',',':')),'-D',f'target="{target}"','-o',dest,ROOT/'src/model.scad'])
+def scad_args(specs,target,dest,thickness,angle=None):
+    args=['openscad','--hardwarnings','--export-format','binstl','-D','specs='+json.dumps(specs,separators=(',',':')),'-D',f'closed_t={thickness}','-D',f'target="{target}"']
+    if angle is not None:args+=['-D',f'fold_angle={angle}']
+    return [*args,'-o',dest,ROOT/'src/model.scad']
+def render(specs,target,dest,thickness):
+    run(scad_args(specs,target,dest,thickness))
+def empty_check(specs,target,temp,thickness,angle=None):
+    path=temp/f'check-{target}-{angle}.stl'
+    p=subprocess.run([str(v) for v in scad_args(specs,target,path,thickness,angle)],capture_output=True,text=True,timeout=120)
+    if 'Current top level object is empty' in p.stderr+p.stdout:return True
+    if p.returncode==0 and path.exists():return False
+    raise RuntimeError('OpenSCAD interference check failed: '+(p.stderr+p.stdout)[-1000:])
 def inspect(path):
     data=path.read_bytes(); n=struct.unpack_from('<I',data,80)[0]
     if len(data)!=84+50*n or n==0:raise ValueError('Invalid binary STL')
@@ -75,23 +85,10 @@ def inspect(path):
     dims=[max(v[i] for v in coords)-min(v[i] for v in coords) for i in range(3)]
     return {'triangles':n,'connected_components':comp,'watertight':True,'volume_mm3':vol,'size_mm':dims}
 
-def rolled_caliper(path):
-    """Max cross-sectional caliper distance on the real assembled mesh's
-    XZ projection. Convex hull excludes longitudinal length and avoids bbox
-    orientation dependency. The result is nominal rigid geometry, not FEA."""
-    data=path.read_bytes(); n=struct.unpack_from('<I',data,80)[0]
-    pts=sorted({(round(v[0],5),round(v[2],5)) for j in range(n) for k in range(3)
-                for v in [struct.unpack_from('<fff',data,84+j*50+12+12*k)]})
-    def cross(o,a,b):return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])
-    def chain(seq):
-        out=[]
-        for p in seq:
-            while len(out)>1 and cross(out[-2],out[-1],p)<=0:out.pop()
-            out.append(p)
-        return out
-    hull=chain(pts)[:-1]+chain(reversed(pts))[:-1]
-    return max(math.hypot(a[0]-b[0],a[1]-b[1]) for a in hull for b in hull)
-
+def mesh_bounds(path):
+    data=path.read_bytes();n=struct.unpack_from('<I',data,80)[0]
+    vs=[struct.unpack_from('<fff',data,84+j*50+12+12*k) for j in range(n) for k in range(3)]
+    return [max(v[i] for v in vs)-min(v[i] for v in vs) for i in range(3)]
 def resolved(kind,name):
     d=json.loads((PROFILES/kind/(name+'.json')).read_text());p=d.get('inherits')
     if p:d={**resolved(kind,p),**d}
@@ -108,35 +105,48 @@ def profiles(dest):
     return out
 
 def generate(specs,out,slice_check=False,previews=False):
-    specs=validate_specs(specs);sizes=dimensions(specs)
+    specs=validate_specs(specs)
+    sizes=dimensions(specs);T=sizes['closed_thickness_mm']
     out=pathlib.Path(out);out.mkdir(parents=True,exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix='silicone-bit-mold-') as d:
+    with tempfile.TemporaryDirectory(prefix='silicone-bit-fold-') as d:
         temp=pathlib.Path(d)
-        stls=[]; meshes={}
-        for target in ['tray','lid','insert_left','insert_right','cast']:
-            path=temp/(target+'.stl');render(specs,target,path);meshes[target]=inspect(path)
+        # Choose the proposed thickness; increase only if actual upper/lower
+        # rigid geometry does not close. Preserve all groove/edge dimensions.
+        for attempt in range(8):
+            if empty_check(specs,'collision',temp,T):break
+            T+=.5
+        else:raise ValueError('无法在合理厚度闭合，请调整规格组')
+        sizes=dimensions(specs,T)
+        if not empty_check(specs,'escape_projection_collision',temp,T):
+            raise ValueError('较大批头对面未形成完整逃位；需增加局部专用槽，不生成错误模具')
+        stls=[];meshes={}
+        for target in ['tray','lid','cast']:
+            path=temp/(target+'.stl');render(specs,target,path,T);meshes[target]=inspect(path)
             if target!='cast':stls.append(path)
-            if target!='cast' and max(meshes[target]['size_mm'][:2])>250:raise ValueError("实际网格超过单盘设计边界")
-        collision={}
-        for target in ['mold_collision','insert_collision','rolled_collision','buckle_collision','strap_piece_collision','strap_shell_collision']:
-            dest=temp/(target+'.stl')
-            p=subprocess.run(['openscad','--hardwarnings','--export-format','binstl','-D','specs='+json.dumps(specs,separators=(',',':')),'-D',f'target="{target}"','-o',str(dest),str(ROOT/'src/model.scad')],capture_output=True,text=True,timeout=120)
-            if 'Current top level object is empty' not in p.stderr+p.stdout:raise ValueError('闭合干涉检查未确认空集: '+target)
-            collision[target]='empty'
-        rolled_mesh=temp/'rolled_assembly.stl';render(specs,'rolled',rolled_mesh);sizes['measured_rolled_caliper_mm']=rolled_caliper(rolled_mesh)
+            if target!='cast' and max(meshes[target]['size_mm'][:2])>250:raise ValueError('实际模具超过单盘设计边界')
+        if not empty_check(specs,'mold_collision',temp,T):raise ValueError('闭模干涉，生成取消')
+        angles=[0,30,60,90,120,135,150,155,160,165,170,175,178,179,180]
+        hard_contacts=[a for a in angles if not empty_check(specs,'motion_inner',temp,T,a)]
+        if hard_contacts:raise ValueError(f'折叠时批头或内侧夹槽硬干涉：{hard_contacts}°')
+        soft_contacts=[a for a in angles if not empty_check(specs,'motion_all',temp,T,a)]
+        if 180 in soft_contacts:raise ValueError('软边齿闭合姿态有几何重叠')
+        closed=temp/'closed.stl';render(specs,'closed',closed,T);sizes['measured_closed_envelope_mm']=mesh_bounds(closed)
         m,p,f=profiles(temp)
-        project=temp/'bit_roll_mold.3mf'
+        project=temp/'bit_fold_mold.3mf'
         run([BAMBU,'--datadir',temp/'bambu','--load-settings',f'{m};{p}','--load-filaments',f,'--arrange','1','--orient','0','--export-3mf',project.name,'--outputdir',temp,*stls])
         with zipfile.ZipFile(project) as z:
             cfg=json.loads(z.read('Metadata/project_settings.config'))
             if cfg.get('filament_type')!=['PETG'] or cfg.get('printable_area')!=['0x0','256x0','256x256','0x256']:raise ValueError('X1C PETG profile validation failed')
             import xml.etree.ElementTree as ET
             tree=ET.fromstring(z.read('Metadata/model_settings.config'))
-            plates=tree.findall('plate')
-            instances=sum(len(p.findall('model_instance')) for p in plates)
-            if len(plates)!=1 or instances!=4:raise ValueError(f"自动排版不是完整单盘四对象：{len(plates)}盘/{instances}件")
+            plates=tree.findall('plate');instances=sum(len(p.findall('model_instance')) for p in plates)
+            if len(plates)!=1 or instances!=2:raise ValueError(f"自动排版不是完整单盘两模：{len(plates)}盘/{instances}件")
             (out/'plate.png').write_bytes(z.read('Metadata/plate_1.png'))
-        result={'specs':specs,'dimensions':sizes,'meshes':meshes,'collision':collision,'buckle_fit':{'neck_d_mm':4.7,'hole_d_mm':5.0,'head_d_mm':7.2,'neck_h_mm':3.0,'strap_t_mm':2.8,'expected_radial_clearance_mm':0.15,'fit_scope':'geometric target, physical elastic preload and tear strength unverified'},'slice_check':'not requested','plate_count':1,'objects':4,'profile':'X1C 0.4 / Generic PETG / 0.20 mm / 5 walls / 20% infill / support off'}
+        result={'specs':specs,'dimensions':sizes,'meshes':meshes,
+                'collision':{'closed_all':'empty','mold_collision':'empty','oversize_projection':'empty','hard_motion_angles':angles,'hard_motion_contact_angles':hard_contacts,'soft_edge_snap_contact_angles':soft_contacts,'soft_edge_closed':'empty'},
+                'slice_check':'not requested','plate_count':1,'objects':2,
+                'profile':'X1C 0.4 / Generic PETG / 0.20 mm / 5 walls / 20% infill / support off',
+                'unverified':['silicone hinge cyclic bending and demolding','soft teeth snap retention/force','real bit dimensions and extraction','leakage of mold seams']}
         if slice_check:
             s=temp/'slice';s.mkdir()
             run([BAMBU,'--datadir',temp/'bambu','--slice','0','--outputdir',s,project],timeout=600)
@@ -145,9 +155,10 @@ def generate(specs,out,slice_check=False,previews=False):
         for path in stls:shutil.copyfile(path,out/path.name)
         shutil.copyfile(temp/'cast.stl',out/'cast_reference.stl')
         if previews:
-            for target in ['layout','assembly','rolled']:
-                camera='0,0,0,125,0,315,200' if target=='rolled' else '0,0,0,54.7356,0,45,200'
-                run(['openscad','-D','specs='+json.dumps(specs,separators=(',',':')),'-D',f'target="{target}"','--imgsize=1400,1000','--camera='+camera,'--viewall','--autocenter','--projection=o','--view=axes','-o',out/(target+'.png'),ROOT/'src/model.scad'])
+            for target in ['layout','assembly','closed','closed_inspection']:
+                camera='0,0,0,65,0,35,200' if target.startswith('closed') else '0,0,0,54.7356,0,45,200'
+                dest=out/('rolled.png' if target=='closed' else target+'.png')
+                run(['openscad','-D','specs='+json.dumps(specs,separators=(',',':')),'-D',f'closed_t={T}','-D',f'target="{target}"','--imgsize=1400,1000','--camera='+camera,'--viewall','--autocenter','--projection=o','--view=axes','-o',dest,ROOT/'src/model.scad'])
         (out/'validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
         return result
 
