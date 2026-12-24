@@ -1,0 +1,39 @@
+{
+  "status": "digital_trial_only",
+  "source": "src/model.scad",
+  "unit_assumption": "mm",
+  "trial": {
+    "bit_af_assumed": 6.35,
+    "bit_length_assumed": 50,
+    "grip_length": 19,
+    "bore_d": 7.2,
+    "mouth_widths": [
+      5.0,
+      5.6,
+      6.2
+    ]
+  },
+  "closed_mold_boolean_intersection": {
+    "target": "mold_collision",
+    "result": "empty",
+    "volume_mm3": 0
+  },
+  "filled_cavity": {
+    "target": "actual_cavity",
+    "volume_mm3": 4029.6732455504966,
+    "watertight": true
+  },
+  "trimmed_cast": {
+    "target": "trial_cast",
+    "volume_mm3": 3900.002326097287,
+    "watertight": true
+  },
+  "unverified": [
+    "FDM dimensional tolerance",
+    "silicone compatibility and release",
+    "actual bit fit and hand removal",
+    "rolling and fastener retention",
+    "slicing",
+    "printing"
+  ]
+}

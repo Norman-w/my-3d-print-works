@@ -1,0 +1,32 @@
+{
+  "path": "output/3d-print/bit_roll_trial_tray-v0.1.stl",
+  "format": "binary",
+  "units": "unknown",
+  "triangleCount": 28,
+  "uniqueVertexCount": 16,
+  "bounds": {
+    "min": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max": [
+      49.79999923706055,
+      25.0,
+      12.199999809265137
+    ],
+    "size": [
+      49.79999923706055,
+      25.0,
+      12.199999809265137
+    ]
+  },
+  "surfaceArea": 5470.639876708985,
+  "signedVolume": 7532.7598219299325,
+  "volume": 7532.7598219299325,
+  "degenerateTriangleCount": 0,
+  "boundaryEdgeCount": 0,
+  "nonManifoldEdgeCount": 0,
+  "inconsistentOrientationEdgeCount": 0,
+  "watertightByEdgeTopology": true
+}
