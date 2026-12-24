@@ -1,0 +1,8 @@
+Project SHA256: 6c327b1c14d7e9a2fb764001ea2a5ca667e8dd8495bfd6f9ac51497974e08415
+Bambu Studio 02.09.02.65 CLI: slice plate 1 exit 0
+4 mold v0.1 + 4 default spreader v0.2 (31 mm reference); eight active objects, one plate.
+X1 Carbon 0.4 nozzle / Generic PETG reference / Textured PEI Plate / 0.20 mm / 5 walls / 5 top and bottom layers / 25% infill / support off
+Objects outside: false; supports: false
+Estimated print: 14132 seconds, 154.45 g
+Sliced from exactly this project; no G-code stored in repository or sent to printer. Generic material and plate settings require user review.
+Physical leak, curing, fit, stability, static load and vibration checks remain pending.
