@@ -1,6 +1,8 @@
 // mm; PROVISIONAL until existing rubber foot and underside clearance are measured.
-foot_d = 32;                 // assumed circular contact envelope
-foot_pocket_clearance = 1;   // diametral; test actual foot
+foot_d = 31;                 // third-party X1C owner measurement (not official)
+foot_h = 6.5;                // third-party reference only; preview dummy
+foot_pocket_clearance = 1.2;  // diametral, allowing FDM bore variation
+pocket_variants = [26.2, 31.2, foot_d + foot_pocket_clearance];
 seat_depth = 2.2;
 spreader_d = 46;
 spreader_plate = 3;

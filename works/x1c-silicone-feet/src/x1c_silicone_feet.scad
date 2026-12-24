@@ -17,10 +17,11 @@ module pad() {
         translate([0,0,pad_h-spreader_recess]) cylinder(h=spreader_recess+eps,d1=pd,d2=pd+1);
     }
 }
-module spreader() {
+module spreader(pocket_d=foot_d+foot_pocket_clearance) {
+    assert(pocket_d>0 && spreader_d>pocket_d+5);
     difference(){
         cylinder(h=spreader_plate+seat_depth,d=spreader_d);
-        translate([0,0,spreader_plate]) cylinder(h=seat_depth+eps,d1=foot_d+foot_pocket_clearance,d2=foot_d+foot_pocket_clearance+1);
+        translate([0,0,spreader_plate]) cylinder(h=seat_depth+eps,d1=pocket_d,d2=pocket_d+1);
     }
 }
 module mold(){
@@ -32,17 +33,17 @@ module mold(){
         translate([0,0,mold_floor+pad_h-eps]) cylinder(h=mold_freeboard+2*eps,d=pad_base_d);
     }
 }
-module tpu() {
+module tpu(pocket_d=foot_d+foot_pocket_clearance) {
     difference(){
         pad_blank();
-        translate([0,0,pad_h-seat_depth]) cylinder(h=seat_depth+eps,d1=foot_d+foot_pocket_clearance,d2=foot_d+foot_pocket_clearance+1);
+        translate([0,0,pad_h-seat_depth]) cylinder(h=seat_depth+eps,d1=pocket_d,d2=pocket_d+1);
     }
 }
 module assembly(){
     color([0.22,0.62,0.60]) pad();
     color([0.20,0.24,0.30]) translate([0,0,pad_h-spreader_recess]) spreader();
     // Visual only; estimated foot envelope, not supplied model.
-    color([0.55,0.55,0.57]) translate([0,0,pad_h-spreader_recess+spreader_plate]) cylinder(h=5,d=foot_d);
+    color([0.55,0.55,0.57]) translate([0,0,pad_h-spreader_recess+spreader_plate]) cylinder(h=foot_h,d=foot_d);
 }
 module diagram(){
     translate([-88,0,0]) color([0.72,0.75,0.79]) mold();
@@ -52,6 +53,8 @@ module diagram(){
 }
 if(part=="mold") mold();
 else if(part=="spreader") spreader();
+else if(part=="spreader_small") spreader(pocket_variants[0]);
+else if(part=="spreader_medium") spreader(pocket_variants[1]);
 else if(part=="pad") pad();
 else if(part=="tpu") tpu();
 else if(part=="assembly") assembly();

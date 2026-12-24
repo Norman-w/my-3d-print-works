@@ -1,6 +1,6 @@
 # 载荷、材料和试样门槛
 
-官方 X1 Carbon 技术规格给出裸机净重 14.13 kg、389×389×457 mm；初代 AMS 官方店产品重 2.5 kg。官方 AMS 支持最多四支 1 kg 耗材。卷盘本体、配件重量另计。AMS 如果独立放置，不能把它的全部重量计入 X1C 脚座；放在机器顶上才加进去。未确认原厂机脚几何和支撑布局，因此 32 mm 只是设计参数占位值。
+官方 X1 Carbon 技术规格给出裸机净重 14.13 kg、389×389×457 mm；初代 AMS 官方店产品重 2.5 kg。官方 AMS 支持最多四支 1 kg 耗材。卷盘本体、配件重量另计。AMS 如果独立放置，不能把它的全部重量计入 X1C 脚座；放在机器顶上才加进去。原机脚几何参考第三方设计作者 Yop1403 报告的 Ø31 mm、高 6.5 mm；Bambu 社区用户估计 Ø30 mm、中心距约 345 mm。均非官方规格，亦未在本机上测量。当前默认槽底 Ø32.2 mm、入口 Ø33.2 mm、深 2.2 mm，按参考高度壳底与盘顶余 4.3 mm；Ø31.2 和 Ø26.2 两种备用盘可在同一硅胶垫上替换，以应对实物尺寸差异。默认只做一个规格试配，不需要同时打印三套。机器运行期间不移动、不测量。按参考间距与 Ø68 垫推算，完整支撑面需约 413 mm 方形；不能悬空或贴桌边。
 
 - 裸机平均每角 34.7 N（3.53 kgf）。
 - 假定顶置 AMS 和 4 kg 料，加约 0–1.2 kg 卷盘，合计 20.63–21.83 kg，平均每角 50.6–53.5 N。
@@ -16,3 +16,6 @@
 - [Bambu Lab X1 Carbon 技术规格](https://public-cdn.bambulab.com/store/bambulab-X1-carbon-tech-specs.pdf)
 - [Bambu Lab 初代 AMS](https://bambu-lab-global.myshopify.com/products/ams-multicolor-printing)
 - [Bambu Lab 脚垫](https://bambu-lab-global.myshopify.com/en-nz/products/anti-vibration-feet)
+
+- [Yop1403 的 X1C 脚垫设计（公开作者说明）](https://makerworld.com/en/models/3779224)；[可读镜像](https://polyzon.org/model/makerworld/mw-3779224)
+- [Bambu Lab 社区：X1C 脚的位置及直径](https://forum.bambulab.com/t/position-of-x1c-feet/33664)
