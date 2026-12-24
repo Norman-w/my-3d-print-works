@@ -6,13 +6,13 @@ from urllib.parse import urlparse,parse_qs
 from http.cookies import SimpleCookie
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'scripts'))
-from generate import generate, validate_specs, dimensions
+from generate import generate, validate_specs, dimensions, validate_mode
 JOBS=pathlib.Path(tempfile.gettempdir())/'bit-roll-web-jobs'
 JOBS.mkdir(mode=0o700,exist_ok=True)
 TOKEN=secrets.token_urlsafe(16)
 LOCK=threading.Lock()
 ACCESS=None
-ALLOWED={'bit_roll_mold.3mf':'application/vnd.ms-package.3dmanufacturing-3dmodel+xml','layout.png':'image/png','assembly.png':'image/png','rolled.png':'image/png','closed_inspection.png':'image/png','plate.png':'image/png','validation.json':'application/json'}
+ALLOWED={'bit_roll_mold.3mf':'application/vnd.ms-package.3dmanufacturing-3dmodel+xml','layout.png':'image/png','assembly.png':'image/png','rolled.png':'image/png','closed_inspection.png':'image/png','snap_section.png':'image/png','hinge_section.png':'image/png','hinge_closed_section.png':'image/png','plate.png':'image/png','validation.json':'application/json'}
 class Handler(BaseHTTPRequestHandler):
     def send(self,status,data,typ,extra={}):
         self.send_response(status);self.send_header('Content-Type',typ);self.send_header('Content-Length',str(len(data)));self.send_header('Cache-Control','no-store')
@@ -50,14 +50,14 @@ class Handler(BaseHTTPRequestHandler):
         try:
             n=int(self.headers.get('Content-Length','0'))
             if not 0<n<=16384:raise ValueError('请求过大')
-            specs=validate_specs(json.loads(self.rfile.read(n))['specs'])
-            if self.path=='/api/dimensions':self.reply(200,dimensions(specs));return
+            payload=json.loads(self.rfile.read(n));specs=validate_specs(payload['specs']);mode=validate_mode(payload.get('hinge_mode','compact'))
+            if self.path=='/api/dimensions':self.reply(200,dimensions(specs,mode=mode));return
             if self.path!='/api/generate':self.reply(404,{'error':'Not found'});return
             with LOCK:
                 for d in JOBS.iterdir():
                     if d.is_dir() and time.time()-d.stat().st_mtime>86400:shutil.rmtree(d)
                 job=secrets.token_hex(16)
-                result=generate(specs,JOBS/job,slice_check=True,previews=True)
+                result=generate(specs,JOBS/job,slice_check=True,previews=True,mode=mode)
             self.reply(200,{'job':job,'result':result})
         except (ValueError,KeyError,TypeError) as e:self.reply(400,{'error':str(e)})
         except Exception as e:self.reply(500,{'error':str(e)})

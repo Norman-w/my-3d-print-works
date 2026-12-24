@@ -1,0 +1,83 @@
+{
+  "source": "local HTTP API custom mixed regression, not a production preset",
+  "specs": [
+    [
+      4,
+      42,
+      16,
+      12
+    ],
+    [
+      6.35,
+      45,
+      18,
+      2
+    ]
+  ],
+  "hinge_mode": "compact",
+  "hinge_length_mm": 4.71239,
+  "closed_envelope_mm": [
+    97.0,
+    48.09815526008606,
+    13.5
+  ],
+  "split": [
+    7,
+    7
+  ],
+  "snap_fit": {
+    "hole_d_mm": 4,
+    "neck_d_mm": 3.6,
+    "head_d_mm": 4.8,
+    "hole_leadin_max_d_mm": 4.55,
+    "neck_shoulder_axial_clearance_mm": 0.2,
+    "head_hole_nominal_diameter_extension_pct": 20,
+    "hole_neck_axis_alignment_mm": 0,
+    "pin_channel_d_mm": 4.75
+  },
+  "collision": {
+    "closed_all": "empty",
+    "mold_collision": "empty",
+    "oversize_projection": "empty",
+    "hard_motion_angles": [
+      0,
+      30,
+      60,
+      90,
+      120,
+      135,
+      150,
+      155,
+      160,
+      165,
+      170,
+      175,
+      178,
+      179,
+      180
+    ],
+    "hard_motion_contact_angles": [],
+    "soft_latch_snap_contact_angles": [
+      175,
+      178,
+      179
+    ],
+    "smooth_rim_contact_angles": [],
+    "hinge_bit_contact_angles": [],
+    "soft_latch_closed": "empty",
+    "pin_cast_collision": "empty",
+    "pin_withdrawal_steps_mm": [
+      0,
+      2,
+      4,
+      8,
+      12
+    ],
+    "pin_mold_contact_steps_mm": []
+  },
+  "slice_return_code": 0,
+  "plate_count": 1,
+  "objects": 3,
+  "actual_http_3mf_download_bytes": 319709,
+  "standard_mode_manifest_hinge_mm": 6.28319
+}

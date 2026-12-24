@@ -16,47 +16,42 @@ def validate_specs(specs):
     if not 2<=sum(x[3] for x in result)<=80:raise ValueError("全部数量2–80")
     return result
 
-def dimensions(specs,thickness=None):
-    specs=validate_specs(specs)
-    min_af=min(b[0] for b in specs)
-    group_rows=[];start=0;extra=0
-    for g,(af,length,grip,n) in enumerate(specs):
-        d=af/math.cos(math.pi/6);bore=d-.1;cw=bore+3.6
-        escape=af>min_af+.5
-        pitch=cw+.8 if escape else (bore+1.8)/2
-        lanes=math.ceil(n/2);span=cw+(lanes-1)*pitch
-        counts=[n//2+(n%2==1 and extra%2==p) for p in [0,1]]
-        group_rows.append({'af':af,'length':length,'grip':grip,'escape':escape,'width':cw,
-           'pitch':pitch,'start':start,'counts':counts,'centers':[3.4+start+cw/2+k*pitch for k in range(lanes)]})
-        start+=span+1.2;extra+=n%2
-    W=2*max(b[1] for b in specs)+7
-    D=start-1.2+6.8
-    normal_top=max(2+b[0]/math.cos(math.pi/6) for b in specs if b[0]<=min_af+.5)
-    large_top=max([2+b[0]/math.cos(math.pi/6) for b in specs if b[0]>min_af+.5] or [0])
-    T=thickness if thickness is not None else math.ceil(max(2*normal_top-.2,large_top+1.5+.6)*2)/2
-    R=2.;L=math.pi*R
-    Y=2*D+L;outer=[W+6,Y+2*3.2+6]
-    if max(outer)>250:raise ValueError(f"完整模具{outer[0]:.1f}×{outer[1]:.1f}mm超过单盘250mm有效边界；不缩小槽壁或改为错误拼模。请减少分组容量。")
-    return {'panel_width_mm':W,'panel_depth_mm':D,'hinge_length_mm':L,'hinge_radius_mm':R,
-            'hinge_t_mm':.8,'hinge_anchor_z_mm':T/2-R,'hinge_nominal_surface_strain_pct':100*.8/(2*R),'hinge_outward_bulge_mm':R+.4,'previous_hinge_length_mm':math.pi*(T-1.5)/2,'previous_hinge_outward_bulge_mm':(T-1.5)/2+.6,
-            'closed_thickness_mm':T,'closed_width_mm':W,'closed_depth_mm':D+R+.4+2.6,
-            'outer_x_mm':outer[0],'outer_y_mm':outer[1],'oversize_back_clearance_mm':T-1.5-large_top if large_top else None,
-            'groups':group_rows}
+def validate_mode(mode):
+    if mode not in ('compact','standard'):raise ValueError('铰链仅支持紧凑15A或标准模式，不允许任意极小半径')
+    return mode
+def dimensions(specs,thickness=None,mode='compact'):
+    """Read authoritative SCAD manifest. No duplicated dimensional formula."""
+    specs=validate_specs(specs);mode=validate_mode(mode)
+    with tempfile.TemporaryDirectory(prefix='silicone-bit-manifest-') as d:
+        dest=pathlib.Path(d)/'manifest.echo'
+        args=['openscad','--hardwarnings','-D','specs='+json.dumps(specs,separators=(',',':')),
+              '-D',f'hinge_mode="{mode}"','-D','target="manifest"']
+        if thickness is not None:args+=['-D',f'closed_t={thickness}']
+        run([*args,'-o',dest,ROOT/'src/model.scad'])
+        records=[json.loads(v.removeprefix('ECHO: ')) for v in dest.read_text().splitlines() if v.startswith('ECHO: [')]
+    manifest=next(v for v in records if v[0]=='BIT_FOLD_MANIFEST')
+    result=dict(manifest[1:]);result['snap_fit']=dict(result['snap_fit'])
+    keys=['af','l','g','d','w','pos','near','escape']
+    result['slots']=[[dict(zip(keys,v)) for v in row] for row in result['slots']]
+    result['oversize_back_clearance_mm']=None if result['oversize_back_clearance_mm']<0 else result['oversize_back_clearance_mm']
+    x,y=result['outer_x_mm'],result['outer_y_mm']
+    if max(x,y)>250:raise ValueError(f"完整模具{x:.1f}×{y:.1f}mm超过单盘250mm有效边界；不缩小槽壁或改为错误拼模。请减少分组容量。")
+    return result
 
 def run(args,timeout=180):
     p=subprocess.run([str(a) for a in args],capture_output=True,text=True,timeout=timeout,cwd=ROOT)
     if p.returncode:raise RuntimeError(f"{pathlib.Path(str(args[0])).name}: {(p.stderr+p.stdout)[-3500:]}")
     return p.stdout+p.stderr
 
-def scad_args(specs,target,dest,thickness,angle=None):
-    args=['openscad','--hardwarnings','--export-format','binstl','-D','specs='+json.dumps(specs,separators=(',',':')),'-D',f'closed_t={thickness}','-D',f'target="{target}"']
-    if angle is not None:args+=['-D',f'fold_angle={angle}']
+def scad_args(specs,target,dest,thickness,angle=None,mode="compact"):
+    args=['openscad','--hardwarnings','--export-format','binstl','-D','specs='+json.dumps(specs,separators=(',',':')),'-D',f'closed_t={thickness}','-D',f'hinge_mode="{mode}"','-D',f'target="{target}"']
+    if angle is not None:args+=['-D',f'pin_pull={angle}' if target=='pin_mold_collision' else f'fold_angle={angle}']
     return [*args,'-o',dest,ROOT/'src/model.scad']
-def render(specs,target,dest,thickness):
-    run(scad_args(specs,target,dest,thickness))
-def empty_check(specs,target,temp,thickness,angle=None):
+def render(specs,target,dest,thickness,mode="compact"):
+    run(scad_args(specs,target,dest,thickness,mode=mode))
+def empty_check(specs,target,temp,thickness,angle=None,mode="compact"):
     path=temp/f'check-{target}-{angle}.stl'
-    p=subprocess.run([str(v) for v in scad_args(specs,target,path,thickness,angle)],capture_output=True,text=True,timeout=120)
+    p=subprocess.run([str(v) for v in scad_args(specs,target,path,thickness,angle,mode)],capture_output=True,text=True,timeout=120)
     if 'Current top level object is empty' in p.stderr+p.stdout:return True
     if p.returncode==0 and path.exists():return False
     raise RuntimeError('OpenSCAD interference check failed: '+(p.stderr+p.stdout)[-1000:])
@@ -104,37 +99,41 @@ def profiles(dest):
         target=dest/(name+'.json');target.write_text(json.dumps(d));out.append(target)
     return out
 
-def generate(specs,out,slice_check=False,previews=False):
-    specs=validate_specs(specs)
-    sizes=dimensions(specs);T=sizes['closed_thickness_mm']
+def generate(specs,out,slice_check=False,previews=False,mode="compact"):
+    specs=validate_specs(specs);mode=validate_mode(mode)
+    sizes=dimensions(specs,mode=mode);T=sizes['closed_thickness_mm']
     out=pathlib.Path(out);out.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='silicone-bit-fold-') as d:
         temp=pathlib.Path(d)
         # Choose the proposed thickness; increase only if actual upper/lower
         # rigid geometry does not close. Preserve all groove/edge dimensions.
         for attempt in range(8):
-            if empty_check(specs,'collision',temp,T):break
+            if empty_check(specs,'collision',temp,T,mode=mode):break
             T+=.5
         else:raise ValueError('无法在合理厚度闭合，请调整规格组')
-        sizes=dimensions(specs,T)
-        if not empty_check(specs,'escape_projection_collision',temp,T):
+        sizes=dimensions(specs,T,mode)
+        if not empty_check(specs,'escape_projection_collision',temp,T,mode=mode):
             raise ValueError('较大批头对面未形成完整逃位；需增加局部专用槽，不生成错误模具')
         stls=[];meshes={}
-        for target in ['tray','lid','cast']:
-            path=temp/(target+'.stl');render(specs,target,path,T);meshes[target]=inspect(path)
+        for target in ['tray','lid','pin_comb','cast']:
+            path=temp/(target+'.stl');render(specs,target,path,T,mode);meshes[target]=inspect(path)
             if target!='cast':stls.append(path)
             if target!='cast' and max(meshes[target]['size_mm'][:2])>250:raise ValueError('实际模具超过单盘设计边界')
-        if not empty_check(specs,'mold_collision',temp,T):raise ValueError('闭模干涉，生成取消')
+        if not empty_check(specs,'mold_collision',temp,T,mode=mode):raise ValueError('闭模干涉，生成取消')
+        if not empty_check(specs,'pin_cast_collision',temp,T,mode=mode):raise ValueError('扣孔抽芯与成品孔壁干涉')
+        pull_steps=[0,2,4,8,12]
+        pin_contacts=[q for q in pull_steps if not empty_check(specs,'pin_mold_collision',temp,T,q,mode)]
+        if pin_contacts:raise ValueError(f'抽芯梳与模具干涉：{pin_contacts}')
         angles=[0,30,60,90,120,135,150,155,160,165,170,175,178,179,180]
-        hard_contacts=[a for a in angles if not empty_check(specs,'motion_inner',temp,T,a)]
+        hard_contacts=[a for a in angles if not empty_check(specs,'motion_inner',temp,T,a,mode)]
         if hard_contacts:raise ValueError(f'折叠时批头或内侧夹槽硬干涉：{hard_contacts}°')
-        soft_contacts=[a for a in angles if not empty_check(specs,'motion_all',temp,T,a)]
+        soft_contacts=[a for a in angles if not empty_check(specs,'motion_all',temp,T,a,mode)]
         if 180 in soft_contacts:raise ValueError('软扣闭合姿态有几何重叠')
-        rim_contacts=[a for a in angles if not empty_check(specs,'motion_rim_only',temp,T,a)]
+        rim_contacts=[a for a in angles if not empty_check(specs,'motion_rim_only',temp,T,a,mode)]
         if rim_contacts:raise ValueError(f'平滑边墙折叠干涉：{rim_contacts}°')
-        hinge_contacts=[a for a in angles if not empty_check(specs,'hinge_clearance',temp,T,a)]
+        hinge_contacts=[a for a in angles if not empty_check(specs,'hinge_clearance',temp,T,a,mode)]
         if hinge_contacts:raise ValueError(f'短铰链与批头/槽位干涉：{hinge_contacts}°')
-        closed=temp/'closed.stl';render(specs,'closed',closed,T);sizes['measured_closed_envelope_mm']=mesh_bounds(closed)
+        closed=temp/'closed.stl';render(specs,'closed',closed,T,mode);sizes['measured_closed_envelope_mm']=mesh_bounds(closed)
         m,p,f=profiles(temp)
         project=temp/'bit_fold_mold.3mf'
         run([BAMBU,'--datadir',temp/'bambu','--load-settings',f'{m};{p}','--load-filaments',f,'--arrange','1','--orient','0','--export-3mf',project.name,'--outputdir',temp,*stls])
@@ -144,13 +143,13 @@ def generate(specs,out,slice_check=False,previews=False):
             import xml.etree.ElementTree as ET
             tree=ET.fromstring(z.read('Metadata/model_settings.config'))
             plates=tree.findall('plate');instances=sum(len(p.findall('model_instance')) for p in plates)
-            if len(plates)!=1 or instances!=2:raise ValueError(f"自动排版不是完整单盘两模：{len(plates)}盘/{instances}件")
+            if len(plates)!=1 or instances!=3:raise ValueError(f"自动排版不是完整单盘两模加抽芯：{len(plates)}盘/{instances}件")
             (out/'plate.png').write_bytes(z.read('Metadata/plate_1.png'))
         result={'specs':specs,'dimensions':sizes,'meshes':meshes,
-                'collision':{'closed_all':'empty','mold_collision':'empty','oversize_projection':'empty','hard_motion_angles':angles,'hard_motion_contact_angles':hard_contacts,'soft_latch_snap_contact_angles':soft_contacts,'smooth_rim_contact_angles':rim_contacts,'hinge_bit_contact_angles':hinge_contacts,'soft_latch_closed':'empty'},
-                'slice_check':'not requested','plate_count':1,'objects':2,
+                'collision':{'closed_all':'empty','mold_collision':'empty','oversize_projection':'empty','hard_motion_angles':angles,'hard_motion_contact_angles':hard_contacts,'soft_latch_snap_contact_angles':soft_contacts,'smooth_rim_contact_angles':rim_contacts,'hinge_bit_contact_angles':hinge_contacts,'soft_latch_closed':'empty','pin_cast_collision':'empty','pin_withdrawal_steps_mm':pull_steps,'pin_mold_contact_steps_mm':pin_contacts},
+                'snap_fit':sizes['snap_fit'],'slice_check':'not requested','plate_count':1,'objects':3,
                 'profile':'X1C 0.4 / Generic PETG / 0.20 mm / 5 walls / 20% infill / support off',
-                'unverified':['silicone hinge cyclic bending and demolding','blind-pocket soft latch snap retention/force','real bit dimensions and extraction','leakage of mold seams']}
+                'unverified':['silicone hinge cyclic bending and demolding','mushroom snap press-in retention/force and core release','real bit dimensions and extraction','leakage of mold seams']}
         if slice_check:
             s=temp/'slice';s.mkdir()
             run([BAMBU,'--datadir',temp/'bambu','--slice','0','--outputdir',s,project],timeout=600)
@@ -159,10 +158,10 @@ def generate(specs,out,slice_check=False,previews=False):
         for path in stls:shutil.copyfile(path,out/path.name)
         shutil.copyfile(temp/'cast.stl',out/'cast_reference.stl')
         if previews:
-            for target in ['layout','assembly','closed','closed_inspection']:
-                camera='0,0,0,65,0,35,200' if target.startswith('closed') else '0,0,0,54.7356,0,45,200'
+            for target in ['layout','assembly','closed','closed_inspection','snap_section','hinge_section','hinge_closed_section']:
+                camera='0,0,0,90,0,90,200' if target.endswith('section') else ('0,0,0,65,0,35,200' if target.startswith('closed') else '0,0,0,54.7356,0,45,200')
                 dest=out/('rolled.png' if target=='closed' else target+'.png')
-                run(['openscad','-D','specs='+json.dumps(specs,separators=(',',':')),'-D',f'closed_t={T}','-D',f'target="{target}"','--imgsize=1400,1000','--camera='+camera,'--viewall','--autocenter','--projection=o','--view=axes','-o',dest,ROOT/'src/model.scad'])
+                run(['openscad','-D','specs='+json.dumps(specs,separators=(',',':')),'-D',f'closed_t={T}','-D',f'hinge_mode="{mode}"','-D',f'target="{target}"','--imgsize=1400,1000','--camera='+camera,'--viewall','--autocenter','--projection=o','--view=axes','-o',dest,ROOT/'src/model.scad'])
         (out/'validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
         return result
 
@@ -172,7 +171,8 @@ if __name__=='__main__':
     group.add_argument('--preset',choices=PRESETS)
     group.add_argument('--specs',type=json.loads)
     parser.add_argument('--output',required=True)
+    parser.add_argument('--hinge-mode',choices=['compact','standard'],default='compact')
     parser.add_argument('--slice-check',action='store_true')
     parser.add_argument('--previews',action='store_true')
     args=parser.parse_args()
-    print(json.dumps(generate(args.specs or PRESETS[args.preset],args.output,args.slice_check,args.previews),ensure_ascii=False,indent=2))
+    print(json.dumps(generate(args.specs or PRESETS[args.preset],args.output,args.slice_check,args.previews,args.hinge_mode),ensure_ascii=False,indent=2))

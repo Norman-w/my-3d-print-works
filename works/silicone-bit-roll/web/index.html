@@ -6,12 +6,12 @@
 <main>
 <section><div class="preset"><button data-preset="coarse">15个粗批头</button><button data-preset="fine">20个精密批头</button><button data-preset="mixed">精密+2转接件</button></div>
 <table><thead><tr><th>对边 mm</th><th>长度 mm</th><th>夹持 mm</th><th>数量</th><th></th></tr></thead><tbody id="rows"></tbody></table>
-<button id="add">＋ 添加规格组</button>
+<button id="add">＋ 添加规格组</button><label style="font-size:13px;color:#456658">铰链 <select id="hingeMode" style="font:inherit;padding:7px;border:1px solid #d9e8df;border-radius:8px"><option value="compact">紧凑（15A 软胶，R1.5）</option><option value="standard">标准（R2.0）</option></select></label>
 <div class="metrics"><div class="metric">全部批头<b id="count">—</b></div><div class="metric">整模占地 mm<b id="dims">—</b></div><div class="metric">折叠外包络 mm<b id="radius">—</b></div><div class="metric">折叠厚度<b id="strap">—</b></div></div>
 <button class="primary" id="gen">生成、校验并下载 3MF</button><a id="dl" class="download hidden" download>重新下载 3MF</a>
 <div id="status">选择规格，自动计算单盘边界。生成时实际运行 OpenSCAD 和 Bambu Studio 切片验证；不会启动打印。</div>
 <footer>示意为参数预览。实际C口、双软扣、柔性铰链及脱模需实体确认；不防水。</footer></section>
-<aside><div class="view" id="view"><svg id="drawing" role="img" aria-label="交错批头布局"></svg><img id="render" class="hidden" alt="真实模型"></div><div class="viewbar"><button data-view="diagram" aria-pressed="true">布局</button><button data-view="layout" disabled>成品</button><button data-view="rolled" disabled>闭合</button><button data-view="closed_inspection" disabled>透视</button><button data-view="assembly" disabled>模具</button><button data-view="plate" disabled>打印盘</button></div></aside>
+<aside><div class="view" id="view"><svg id="drawing" role="img" aria-label="交错批头布局"></svg><img id="render" class="hidden" alt="真实模型"></div><div class="viewbar"><button data-view="diagram" aria-pressed="true">布局</button><button data-view="layout" disabled>成品</button><button data-view="rolled" disabled>闭合</button><button data-view="closed_inspection" disabled>透视</button><button data-view="assembly" disabled>模具</button><button data-view="snap_section" disabled>扣合剖面</button><button data-view="hinge_closed_section" disabled>铰链剖面</button><button data-view="plate" disabled>打印盘</button></div></aside>
 </main><script>
 const token="__CSRF_TOKEN__", presets={coarse:[[6.35,50,19,15]],fine:[[4,45,19,20]],mixed:[[4,45,19,20],[6.35,45,19,2]]},rows=document.querySelector('#rows'),status=document.querySelector('#status'),gen=document.querySelector('#gen');
 let job=null,timer,rev=0;
@@ -19,30 +19,28 @@ function setRows(s){rows.replaceChildren();s.forEach(addRow);update()}
 function addRow(vals=[6.35,50,19,1]){const tr=document.createElement('tr');vals.forEach((v,i)=>{const td=document.createElement('td'),x=document.createElement('input');x.type='number';x.min=i===3?1:3;x.step=i===3?1:0.05;x.value=v;x.oninput=update;td.append(x);tr.append(td)});let td=document.createElement('td'),b=document.createElement('button');b.textContent='×';b.onclick=()=>{tr.remove();update()};td.append(b);tr.append(td);rows.append(tr)}
 function specs(){return [...rows.querySelectorAll('tr')].map(r=>[...r.querySelectorAll('input')].map(x=>x.valueAsNumber))}
 function setStatus(s,bad=false){status.textContent=s;status.classList.toggle('bad',bad)}
-function calculate(groups){
- let min=Math.min(...groups.map(v=>v[0])),maxlen=Math.max(...groups.map(v=>v[1])),a=[],b=[],start=0,extra=0;
- if(!groups.length)throw Error('至少一组');
- for(let gi=0;gi<groups.length;gi++){
- let [af,l,g,n]=groups[gi];if(!Number.isFinite(af+l+g+n)||n<1||n>80||!Number.isInteger(n)||af<3||af>12||l<20||l>100||g<8||g>l-8)throw Error('参数超出范围');
- let d=af/Math.cos(Math.PI/6),bore=d-.1,cw=bore+3.6,escape=af>min+.5,step=escape?cw+.8:(bore+1.8)/2,lanes=Math.ceil(n/2);
- let counts=[Math.floor(n/2)+(n%2&&extra%2===0?1:0),Math.floor(n/2)+(n%2&&extra%2===1?1:0)];
- [a,b].forEach((row,p)=>{for(let k=0;k<counts[p];k++)row.push({af,l,g,d,w:cw,pos:3.4+start+cw/2+k*step,near:(k+gi+p)%2===0,escape})});
- start+=cw+(lanes-1)*step+1.2;extra+=n%2;
- }
- let count=a.length+b.length;if(count<2||count>80)throw Error('总数量须2至80');
- let normal=Math.max(...groups.filter(x=>x[0]<=min+.5).map(x=>2+x[0]/Math.cos(Math.PI/6))),large=Math.max(0,...groups.filter(x=>x[0]>min+.5).map(x=>2+x[0]/Math.cos(Math.PI/6)));
- let W=2*maxlen+7,D=start-1.2+6.8,T=Math.ceil(Math.max(2*normal-.2,large+1.5+.6)*2)/2,R=2,L=Math.PI*R;
- return {a,b,count,W,D,T,R,L,Y:2*D+L}
-}
-function draw(){
- let {a,b,count,W,D,T,R,L,Y}=calculate(specs());let svg=document.querySelector('#drawing');svg.setAttribute('viewBox',`-8 -8 ${Y+16} ${W+16}`);
+function payload(){return {specs:specs(),hinge_mode:document.querySelector('#hingeMode').value}}
+function draw(d){
+ let W=d.panel_width_mm,D=d.panel_depth_mm,T=d.closed_thickness_mm,L=d.hinge_length_mm,Y=d.flat_length_mm,svg=document.querySelector('#drawing');
+ svg.setAttribute('viewBox',`-8 -8 ${Y+16} ${W+16}`);
  let line=`<rect width="${D}" height="${W}" rx="2" fill="#70b19b"/><rect x="${D}" width="${L}" height="${W}" fill="#96c6af"/><rect x="${D+L}" width="${D}" height="${W}" rx="2" fill="#70b19b"/><path d="M${D},0V${W} M${D+L},0V${W}" stroke="#397e63" stroke-dasharray="2 2"/>`;
- [a,b].forEach((row,p)=>row.forEach(v=>{let x=p?Y-v.pos:v.pos,y=v.near?3:W-3,sgn=v.near?1:-1;line+=`<rect x="${x-v.w/2}" y="${v.near?y:y-v.g}" width="${v.w}" height="${v.g}" rx=".8" fill="#1a8265"/><path d="M${x-v.d/2} ${y}h${v.d}v${sgn*(v.l-6)}l${-v.d/2} ${sgn*6}l${-v.d/2} ${-sgn*6}z" fill="${v.escape?'#c79343':'#8797a3'}" stroke="#55656f" stroke-width=".3"><title>${v.af} × ${v.l} mm</title></path>`;}));
- svg.innerHTML=line;document.querySelector('#count').textContent=count;document.querySelector('#dims').textContent=(W+6).toFixed(1)+'×'+(Y+12.4).toFixed(1);document.querySelector('#radius').textContent=W.toFixed(1)+'×'+(D+R+3.0).toFixed(1);document.querySelector('#strap').textContent=T.toFixed(1)+' mm';return W+6<=250&&Y+12.4<=250
+ d.slots.forEach((row,p)=>row.forEach(v=>{let x=p?Y-v.pos:v.pos,y=v.near?d.tail_inset_mm:W-d.tail_inset_mm,sgn=v.near?1:-1;line+=`<rect x="${x-v.w/2}" y="${v.near?y:y-v.g}" width="${v.w}" height="${v.g}" rx=".8" fill="#1a8265"/><path d="M${x-v.d/2} ${y}h${v.d}v${sgn*(v.l-6)}l${-v.d/2} ${sgn*6}l${-v.d/2} ${-sgn*6}z" fill="${v.escape?'#c79343':'#8797a3'}" stroke="#55656f" stroke-width=".3"><title>${v.af} × ${v.l} mm</title></path>`;}));
+ svg.innerHTML=line;document.querySelector('#count').textContent=d.slots.reduce((n,row)=>n+row.length,0);
+ document.querySelector('#dims').textContent=d.outer_x_mm.toFixed(1)+'×'+d.outer_y_mm.toFixed(1);
+ document.querySelector('#radius').textContent=d.closed_width_mm.toFixed(1)+'×'+d.closed_depth_mm.toFixed(1);
+ document.querySelector('#strap').textContent=T.toFixed(1)+' mm';
 }
-function update(){rev++;job=null;document.querySelector('#dl').classList.add('hidden');document.querySelectorAll('[data-view]:not([data-view=diagram])').forEach(x=>x.disabled=true);changeView('diagram');clearTimeout(timer);try{gen.disabled=!draw();if(gen.disabled)setStatus('超过单盘有效边界，不缩小批头间距。请减少数量或另行设计拼接模具。',true);else setStatus('正在验证参数…');let n=rev;timer=setTimeout(async()=>{let r=await fetch('/api/dimensions',{method:'POST',headers:{'Content-Type':'application/json','X-Local-Token':token},body:JSON.stringify({specs:specs()})}),d=await r.json();if(n!==rev)return;gen.disabled=!r.ok;setStatus(r.ok?'尺寸通过，可生成两件一体浇注模具。':d.error,!r.ok)},250)}catch(e){gen.disabled=true;setStatus(e.message,true)}}
+function update(){
+ rev++;job=null;gen.disabled=true;document.querySelector('#dl').classList.add('hidden');document.querySelectorAll('[data-view]:not([data-view=diagram])').forEach(x=>x.disabled=true);
+ changeView('diagram');clearTimeout(timer);setStatus('正在读取真实CAD参数…');
+ let n=rev;timer=setTimeout(async()=>{try{
+ let r=await fetch('/api/dimensions',{method:'POST',headers:{'Content-Type':'application/json','X-Local-Token':token},body:JSON.stringify(payload())}),d=await r.json();
+ if(n!==rev)return;if(!r.ok)throw Error(d.error);draw(d);gen.disabled=false;
+ setStatus('CAD有效尺寸，桥长 '+d.hinge_length_mm.toFixed(2)+'mm；可生成两模+抽芯梳。');
+ }catch(e){if(n===rev){gen.disabled=true;setStatus(e.message,true)}}},250)
+}
 function changeView(mode){document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===mode)));let img=document.querySelector('#render'),svg=document.querySelector('#drawing');if(mode==='diagram'||!job){img.classList.add('hidden');svg.classList.remove('hidden')}else{img.src='/job/'+job+'/'+mode+'.png';img.classList.remove('hidden');svg.classList.add('hidden')}}
-document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>changeView(b.dataset.view));document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>setRows(presets[b.dataset.preset]));document.querySelector('#add').onclick=()=>{addRow();update()};
-gen.onclick=async()=>{let n=rev;gen.disabled=true;gen.classList.add('busy');setStatus('建模、网格验证、排版和真实切片中…');try{let r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json','X-Local-Token':token},body:JSON.stringify({specs:specs()})}),d=await r.json();if(!r.ok)throw Error(d.error);if(n!==rev)return;job=d.job;let dl=document.querySelector('#dl');dl.href='/job/'+job+'/bit_roll_mold.3mf';dl.classList.remove('hidden');document.querySelectorAll('[data-view]').forEach(x=>x.disabled=false);changeView('plate');let p=d.result.slice_check.sliced_plates[0],g=p.filaments[0].total_used_g,hrs=p.total_predication/3600;let e=d.result.dimensions.measured_closed_envelope_mm;document.querySelector('#radius').textContent=e.slice(0,2).map(v=>v.toFixed(1)).join('×');document.querySelector('#strap').textContent=e[2].toFixed(1)+' mm';setStatus('单盘两模，切片通过；闭合及批头折叠路径数字检查无硬碰撞。预计 '+hrs.toFixed(1)+' 小时 / '+g.toFixed(1)+' g PETG（参考设置）；未打印。');dl.click()}catch(e){if(n===rev)setStatus(e.message,true)}finally{if(n===rev)gen.disabled=false;gen.classList.remove('busy')}};
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>changeView(b.dataset.view));document.querySelectorAll('[data-preset]').forEach(b=>b.onclick=()=>setRows(presets[b.dataset.preset]));document.querySelector('#add').onclick=()=>{addRow();update()};document.querySelector('#hingeMode').onchange=update;
+gen.onclick=async()=>{let n=rev;gen.disabled=true;gen.classList.add('busy');setStatus('建模、网格验证、排版和真实切片中…');try{let r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json','X-Local-Token':token},body:JSON.stringify(payload())}),d=await r.json();if(!r.ok)throw Error(d.error);if(n!==rev)return;job=d.job;let dl=document.querySelector('#dl');dl.href='/job/'+job+'/bit_roll_mold.3mf';dl.classList.remove('hidden');document.querySelectorAll('[data-view]').forEach(x=>x.disabled=false);changeView('plate');let p=d.result.slice_check.sliced_plates[0],g=p.filaments[0].total_used_g,hrs=p.total_predication/3600;let e=d.result.dimensions.measured_closed_envelope_mm;document.querySelector('#radius').textContent=e.slice(0,2).map(v=>v.toFixed(1)).join('×');document.querySelector('#strap').textContent=e[2].toFixed(1)+' mm';setStatus('单盘两模+抽芯梳，切片通过；闭合及批头折叠路径数字检查无硬碰撞。预计 '+hrs.toFixed(1)+' 小时 / '+g.toFixed(1)+' g PETG（参考设置）；未打印。');dl.click()}catch(e){if(n===rev)setStatus(e.message,true)}finally{if(n===rev)gen.disabled=false;gen.classList.remove('busy')}};
 setRows(presets.coarse)
 </script></html>
