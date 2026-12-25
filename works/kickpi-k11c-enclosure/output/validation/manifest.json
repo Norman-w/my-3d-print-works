@@ -1,86 +1,79 @@
 {
-  "schema": "k11c.print-package.v1",
-  "version": "v1.1",
+  "schema": "k11c.print-package.v2",
+  "version": "v1.2",
   "units": "mm",
+  "coordinateSystem": "right-handed-3d (x=x_cad, y=75-y_cad, z=z; +X x +Y = +Z)",
   "printer": "Bambu Lab X1 Carbon 0.4 nozzle",
-  "materialReference": "Generic PETG (GFG99, AMS slot 4 ref)",
+  "materialReference": "Generic PETG (GFG99, AMS slot 4 ref; 3MF assigns tray 1 — remap to AMS 4 before printing)",
   "sources": {
-    "boardReference": {
-      "path": "docs/board-reference.json",
-      "sha256": "b790433a0c82a065ecfa4439eaaa608f5c8f4834a6c39b8d0a66e24dd0309e54"
-    },
-    "enclosureParams": {
-      "path": "params/enclosure-params.json",
-      "sha256": "dbd5018ff8d2ae08e0df0ccfbf38e26f67f95e7c4345761a088f79c2c0875420"
-    },
-    "composition": {
-      "path": "component-composition.scad",
-      "sha256": "ed5f1b0a9ceed3d2d7fdb80c5f92552dd659645dfee55365582421820c08eba0"
-    },
-    "bottomShell": {
-      "path": "parts/bottom-shell.scad",
-      "sha256": "1a8cbcada85f867fd688fb4c0fb82589b1831c2bb2d3056fbe9b370e5083a444"
-    },
-    "topLid": {
-      "path": "parts/top-lid.scad",
-      "sha256": "ffb5ee046673e28f527db90f04f045bd59708a3aec01a13b38d2aa5833ca8dde"
-    }
+    "project.json": "615cdbe9041103af2103baa90a588ed5419556d0cceef074262509564ebbdce4",
+    "directory.meta.json": "7c2f5a371eb5e668c555e5bdde6da13a8d94a411c3196d98c544afd26e480a48",
+    "docs/board-reference.json": "1782dc5015f9dde3a1a9dd79cfed11e89f0fbb33dc3d1282aa55dcce15496ad8",
+    "params/enclosure-params.json": "abfd5fdc4daa032ccc4ea40f831185eeec533a95c795f67b7091ab19f2670587",
+    "component-composition.scad": "4113af196b2bd33a8fb82b84bfba532e144500d2724927937e795541b59e01f4",
+    ".ndds/semantic-object-registry.json": "c5d2c1af6c18ba1dbb1eed71764cbd8239ed5dd23f1da6dc3bb0944652dcd99d",
+    "parts/bottom-shell.scad": "191682a4d8a09b8dcaf488603912178c7d4516a280eee67131282fe07153108a",
+    "parts/top-lid.scad": "cafb5e5bb7929b5e986ceef92470042724329997a67b4685030879d6b0a5b4ee",
+    "reference/parts/k11c-pcb.scad": "84e698bb863da4da4f51821588e970c45ceab6e3d4a986349500ae52a6c64760",
+    "reference/parts/k11c-connectors.scad": "d3a0a309c578753e113c9e97e1073c7cab3d683bcb3306a3d444f1ac9301129b",
+    "reference/parts/k11c-heatsink-fan.scad": "175fb78e5aadcc55920c566b685e9c58b5b9ea44dea0d4f3a71997cbb55d68c0",
+    "reference/parts/m3-fasteners.scad": "13c84af2c1d0b818e411fddab15ca396c73240d911774bd20e9ffee2462b56a6",
+    "scripts/build_enclosure_shapes.py": "a65cb7adf73d06d22cf6f4850f55fefbbc97118ef518b18727e8776e6a117048",
+    "scripts/export_and_slice.sh": "1095c00754202f88445b08a61852adb7b844ce0b4a7211f74b6a38fad36a8aff"
   },
   "printableParts": [
     {
       "partId": "bottom-shell",
-      "stl": "output/3d-print/kickpi_k11c_bottom_shell_v1.1.stl",
-      "sha256": "76e759ef8170f38e42b2c748cf58c75bfb626f5b7b39ab8c0b841cd274254b44",
+      "stl": "output/3d-print/kickpi_k11c_bottom_shell_v1.2.stl",
+      "sha256": "a09672d90887732f02dc6c3e3241b7130fdeed89732c338093b7c8187be4bd6e",
       "quantity": 1,
-      "orientation": "exterior flat base down on bed (Z_world=-7.4 -> Z_bed=0)",
-      "supportRequired": false
+      "orientation": "exterior flat base down on bed (translate Z +7.4 mm -> Z_bed=0)",
+      "supportRequired": false,
+      "postPrintNote": "Pierce 0.2 mm sacrificial bridge layer inside each of the 4 bottom counterbores before inserting screws."
     },
     {
       "partId": "top-lid",
-      "stl": "output/3d-print/kickpi_k11c_top_lid_v1.1.stl",
-      "sha256": "9c6b5c00844d6f1d0221c251ff6224e07e6e2860f962970acdc9c1b013636611",
+      "stl": "output/3d-print/kickpi_k11c_top_lid_v1.2.stl",
+      "sha256": "5f427b6e86a21a2411995b3c59cca6d0642cf2e68410edaefbd71f656262372d",
       "quantity": 1,
-      "orientation": "flipped 180 deg around X, exterior roof down on bed (Z_world=26.5 -> Z_bed=0)",
-      "supportRequired": false
+      "orientation": "flipped 180 deg around X, exterior roof down on bed (translate Z +29.5 mm -> Z_bed=0)",
+      "supportRequired": false,
+      "postPrintNote": "Zero nut pockets and zero cantilevered mullions; 4 solid Ø10.4 mm self-tap bosses (Ø2.5 mm blind pilot)."
     }
   ],
   "hardwareNotPrinted": [
     {
-      "item": "M3x16 socket-head cap screw (ISO 4762)",
+      "item": "M3x16 or ST2.9x16 cup-head (socket-head) self-tapping screw (12~18 mm compatible)",
       "quantity": 4,
-      "purpose": "Clamp bottom shell to top lid"
+      "purpose": "Drive upward through bottom counterbores directly into solid top-lid lugs"
     },
     {
-      "item": "M3 hex nut (DIN 934, 5.5 mm AF)",
-      "quantity": 4,
-      "purpose": "Side-entry captive nuts in top-lid corner lugs"
-    },
-    {
-      "item": "M2.5 or M3 short PCB screws (reuse factory after verifying hole ID)",
+      "item": "M2.5 or M3 short PCB screws (optional; measure hole ID first)",
       "quantity": 4,
       "purpose": "Optional direct PCB retention into corner standoffs"
     },
     {
       "item": "Stick-on silicone feet Ø8~10 mm (optional)",
       "quantity": 4,
-      "purpose": "Elevate bottom intake slots off desk"
+      "purpose": "Elevate bottom intake slots off desk for extra convection"
     }
   ],
   "plate3mf": {
-    "path": "output/3d-print/kickpi_k11c_enclosure_PETG_plate_v1.1.3mf",
-    "kind": "sliced-project-3mf (contains printer/filament/process config and slice_info; no standalone .gcode committed)",
-    "sha256": "518fe1d721295222db2a70f3789a0119d35eedff98c530faf3e0db8c66c86705",
+    "path": "output/3d-print/kickpi_k11c_enclosure_PETG_plate_v1.2.3mf",
+    "kind": "sliced-validated-lightweight-project-3mf (G-code stripped after CLI slice verification; re-slice and select AMS 4 in Bambu Studio)",
+    "sha256": "47dca48becfab2eab75d3b63fcba748bbfc2c1e0de22647fcae4ae4d65fc38c6",
     "plates": 1,
     "objects": 2,
-    "estimatedTimeSeconds": "10078",
-    "estimatedWeightGrams": "83.90",
+    "plateGapMm": 10.0,
+    "estimatedTimeSeconds": "10164",
+    "estimatedWeightGrams": "84.83",
     "outsidePlate": "false",
     "supportUsed": "false"
   },
   "pendingGates": [
-    "Verify physical board revision (V1.1 vs V1.2), hole ID (M2.5 vs M3), PCB thickness, heatsink+fan total height",
-    "Verify actual mated plug boots on DC 12V, USB-C OTG, 3.5 mm, HDMI, USB-A, RJ45, PH2.0, TF card",
-    "Confirm actual filament brand/color/dryness in X1C AMS slot 4 and PEI plate before printing",
-    "Run physical print, assembly fit, button/LED/WiFi check, and continuous ad-playback thermal test"
+    "Verify physical board revision (V1.1 vs V1.2), hole ID (M2.5 vs M3), PCB thickness, heatsink+fan total height (including screw heads)",
+    "Verify actual mated plug boots on DC 12V, USB-C OTG, 3.5 mm, HDMI, USB-A, RJ45, PH2.0, TF card, and cables",
+    "Confirm actual filament brand/color/dryness in X1C AMS slot 4, 0.4 mm nozzle, Textured PEI plate; remap tray 1 -> AMS 4 and re-slice",
+    "Verify first-layer bed adhesion, self-tap screw torque, button/LED/WiFi check, and continuous ad-playback thermal soak"
   ]
 }

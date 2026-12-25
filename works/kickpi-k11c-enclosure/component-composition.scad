@@ -8,7 +8,7 @@ part = is_undef(part) ? "" : part;
 // @part {"id":"ref-pcb","file":"reference/parts/k11c-pcb.scad","module":"k11c_ref_pcb","group":"reference","label":"\u53C2\u8003\uFF1AK11C \u4E3B\u677F 110\u00D775\u00D71.6","color":"#1E6B45","pos":[0,0,0],"rot":[0,0,0],"external":true,"assembly":false,"role":"reference"}
 // @part {"id":"ref-connectors","file":"reference/parts/k11c-connectors.scad","module":"k11c_ref_connectors","group":"reference","label":"\u53C2\u8003\uFF1A\u63A5\u53E3\u4E0E\u6309\u952E\u5305\u7EDC","color":"#C4C9D4","pos":[0,0,0],"rot":[0,0,0],"external":true,"assembly":false,"role":"reference"}
 // @part {"id":"ref-heatsink-fan","file":"reference/parts/k11c-heatsink-fan.scad","module":"k11c_ref_heatsink_fan","group":"reference","label":"\u53C2\u8003\uFF1A\u6563\u70ED\u7247 \u002B 4010 \u98CE\u6247","color":"#374151","pos":[0,0,0],"rot":[0,0,0],"external":true,"assembly":false,"role":"reference"}
-// @part {"id":"ref-fasteners","file":"reference/parts/m3-fasteners.scad","module":"k11c_ref_fasteners","group":"reference","label":"\u53C2\u8003\uFF1A4\u00D7M3\u00D716 \u87BA\u9489\u4E0E\u516D\u89D2\u87BA\u6BCD","color":"#D97706","pos":[0,0,0],"rot":[0,0,0],"external":true,"assembly":false,"role":"reference"}
+// @part {"id":"ref-fasteners","file":"reference/parts/m3-fasteners.scad","module":"k11c_ref_fasteners","group":"reference","label":"\u53C2\u8003\uFF1A4\u00D7M3/ST2.9 \u676F\u5934\u81EA\u653B\u87BA\u9489","color":"#D97706","pos":[0,0,0],"rot":[0,0,0],"external":true,"assembly":false,"role":"reference"}
 
 use <parts/bottom-shell.scad>
 use <parts/top-lid.scad>

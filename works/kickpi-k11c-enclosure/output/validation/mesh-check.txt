@@ -1,36 +1,49 @@
-KICKPI K11C 广告机外壳 (v1.1) 网格与干涉检查
-Generated: 2026-12-25T15:19:24Z
+KICKPI K11C 广告机外壳 (v1.2) 网格与干涉检查
+Generated: 2026-12-25T21:00:34Z
 Source SHA256:
-dbd5018ff8d2ae08e0df0ccfbf38e26f67f95e7c4345761a088f79c2c0875420  params/enclosure-params.json
-b790433a0c82a065ecfa4439eaaa608f5c8f4834a6c39b8d0a66e24dd0309e54  docs/board-reference.json
-1a8cbcada85f867fd688fb4c0fb82589b1831c2bb2d3056fbe9b370e5083a444  parts/bottom-shell.scad
-ffb5ee046673e28f527db90f04f045bd59708a3aec01a13b38d2aa5833ca8dde  parts/top-lid.scad
-ed5f1b0a9ceed3d2d7fdb80c5f92552dd659645dfee55365582421820c08eba0  component-composition.scad
+615cdbe9041103af2103baa90a588ed5419556d0cceef074262509564ebbdce4  project.json
+7c2f5a371eb5e668c555e5bdde6da13a8d94a411c3196d98c544afd26e480a48  directory.meta.json
+1782dc5015f9dde3a1a9dd79cfed11e89f0fbb33dc3d1282aa55dcce15496ad8  docs/board-reference.json
+abfd5fdc4daa032ccc4ea40f831185eeec533a95c795f67b7091ab19f2670587  params/enclosure-params.json
+4113af196b2bd33a8fb82b84bfba532e144500d2724927937e795541b59e01f4  component-composition.scad
+c5d2c1af6c18ba1dbb1eed71764cbd8239ed5dd23f1da6dc3bb0944652dcd99d  .ndds/semantic-object-registry.json
+191682a4d8a09b8dcaf488603912178c7d4516a280eee67131282fe07153108a  parts/bottom-shell.scad
+cafb5e5bb7929b5e986ceef92470042724329997a67b4685030879d6b0a5b4ee  parts/top-lid.scad
+84e698bb863da4da4f51821588e970c45ceab6e3d4a986349500ae52a6c64760  reference/parts/k11c-pcb.scad
+d3a0a309c578753e113c9e97e1073c7cab3d683bcb3306a3d444f1ac9301129b  reference/parts/k11c-connectors.scad
+175fb78e5aadcc55920c566b685e9c58b5b9ea44dea0d4f3a71997cbb55d68c0  reference/parts/k11c-heatsink-fan.scad
+13c84af2c1d0b818e411fddab15ca396c73240d911774bd20e9ffee2462b56a6  reference/parts/m3-fasteners.scad
+a65cb7adf73d06d22cf6f4850f55fefbbc97118ef518b18727e8776e6a117048  scripts/build_enclosure_shapes.py
+1095c00754202f88445b08a61852adb7b844ce0b4a7211f74b6a38fad36a8aff  scripts/export_and_slice.sh
 
-=== 可打印 STL 拓扑检查 (print-bed oriented) ===
-文件: /Users/norman/CodexProjects/my-3d-print-works/works/kickpi-k11c-enclosure/output/3d-print/kickpi_k11c_bottom_shell_v1.1.stl
+=== 可打印 STL 拓扑与单连通壳/有向体积硬门禁 (print-bed oriented) ===
+文件: output/3d-print/kickpi_k11c_bottom_shell_v1.2.stl
 格式: binary | 单位: 未知（STL 不携带单位）
-三角形: 4288 | 唯一顶点: 2106
-包围盒尺寸: [138.39999675750732, 83.59999990463257, 10.600000381469727]
-表面积: 28188.199986
-体积绝对值: 30202.018584
+三角形: 4184 | 唯一顶点: 2066
+包围盒尺寸: [138.80000114440918, 83.60000324249268, 10.800000190734863]
+表面积: 26938.366468
+体积绝对值: 28712.414642
 拓扑: watertight=True 退化面=0 边界边=0 非流形边=0 方向不一致边=0
 ---
-文件: /Users/norman/CodexProjects/my-3d-print-works/works/kickpi-k11c-enclosure/output/3d-print/kickpi_k11c_top_lid_v1.1.stl
+文件: output/3d-print/kickpi_k11c_top_lid_v1.2.stl
 格式: binary | 单位: 未知（STL 不携带单位）
-三角形: 4930 | 唯一顶点: 2399
-包围盒尺寸: [138.39999675750732, 83.59999990463257, 24.899999618530273]
-表面积: 38491.321423
-体积绝对值: 45052.152715
+三角形: 5236 | 唯一顶点: 2570
+包围盒尺寸: [138.80000114440918, 83.60000324249268, 27.899999618530273]
+表面积: 38910.189411
+体积绝对值: 48552.228608
 拓扑: watertight=True 退化面=0 边界边=0 非流形边=0 方向不一致边=0
+SHELL GATE output/3d-print/kickpi_k11c_bottom_shell_v1.2.stl: edge_components=1, signed_vol=28712.41 mm^3
+SHELL GATE output/3d-print/kickpi_k11c_top_lid_v1.2.stl: edge_components=1, signed_vol=48552.23 mm^3
 
-=== 装配坐标 9 组布尔干涉检查 ===
-PASS CLEAR: bot_world vs lid_world (0 overlap volume)
-PASS CLEAR: bot_world vs k11c-pcb (0 overlap volume)
-PASS CLEAR: lid_world vs k11c-pcb (0 overlap volume)
-PASS CLEAR: bot_world vs k11c-connectors (0 overlap volume)
-PASS CLEAR: lid_world vs k11c-connectors (0 overlap volume)
-PASS CLEAR: bot_world vs k11c-heatsink-fan (0 overlap volume)
-PASS CLEAR: lid_world vs k11c-heatsink-fan (0 overlap volume)
-PASS CLEAR: bot_world vs m3-fasteners (0 overlap volume)
-PASS CLEAR: lid_world vs m3-fasteners (0 overlap volume)
+=== 装配坐标 11 组布尔干涉检查（严格校验 stderr='Current top level object is empty.'） ===
+PASS CLEAR: bot_world vs lid_world (confirmed empty intersection, rc=1)
+PASS CLEAR: bot_world vs k11c-pcb (confirmed empty intersection, rc=1)
+PASS CLEAR: lid_world vs k11c-pcb (confirmed empty intersection, rc=1)
+PASS CLEAR: bot_world vs k11c-connectors (confirmed empty intersection, rc=1)
+PASS CLEAR: lid_world vs k11c-connectors (confirmed empty intersection, rc=1)
+PASS CLEAR: bot_world vs k11c-heatsink-fan (confirmed empty intersection, rc=1)
+PASS CLEAR: lid_world vs k11c-heatsink-fan (confirmed empty intersection, rc=1)
+PASS CLEAR: bot_world vs m3-fasteners (confirmed empty intersection, rc=1)
+PASS CLEAR: lid_world vs m3-fasteners (confirmed empty intersection, rc=1)
+PASS CLEAR: bot_world vs plug-sweeps (confirmed empty intersection, rc=1)
+PASS CLEAR: lid_world vs plug-sweeps (confirmed empty intersection, rc=1)

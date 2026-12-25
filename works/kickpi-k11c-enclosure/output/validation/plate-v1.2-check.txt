@@ -1,0 +1,11 @@
+3MF SHA256: 47dca48becfab2eab75d3b63fcba748bbfc2c1e0de22647fcae4ae4d65fc38c6
+BambuStudio-02.09.02.65 CLI: slice all plates exit 0; reopen stripped 3MF slice exit 0
+Plates: 1 | Objects on plate 1: 2 | Plate Y gap: 10.0000 mm
+Printer: Bambu Lab X1 Carbon 0.4 nozzle | Process: 0.20mm Standard @BBL X1C
+Filament: ['Generic PETG'] (filament_ids=['GFG99'], color=['#3B82F6']; local BambuStudio.conf AMS4 = GFG99 Generic PETG)
+Bed: Textured PEI Plate | layer_height=0.2 mm | walls=4 (arachne, detect_thin_wall=1) | top/bottom=5/5 | infill=20% gyroid | support=0
+Objects outside plate: false | Support used: false
+Estimated time (s): 10164 | Weight (g): 84.83
+Filament breakdown: [{"id": "1", "tray_info_idx": "GFG99", "type": "PETG", "color": "#3B82F6", "used_m": "27.77", "used_g": "84.83", "group_id": "0", "nozzle_diameter": "0.40", "volume_type": "Standard", "used_for_object": "true", "used_for_support": "false", "directly_used": "true", "total_load_time": "0.00", "total_unload_time": "0.00"}]
+Note: Embedded Metadata/plate_1.gcode was stripped after CLI slice verification; CLI assigns tray 1 for single-material 3MF. Open in Bambu Studio, select AMS 4 (verify real spool brand/color/dryness & PEI plate), re-slice, then print.
+Physical board revision, hole ID (M2.5 vs M3), heatsink+fan height, plug boots, self-tap torque, and thermal soak remain pending.

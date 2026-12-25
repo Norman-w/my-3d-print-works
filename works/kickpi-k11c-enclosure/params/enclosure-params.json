@@ -1,85 +1,140 @@
 {
-  "schema": "k11c.enclosure.params.v1",
+  "schema": "k11c.enclosure.params.v2",
+  "version": "v1.2",
   "units": "mm",
   "boardReference": "../docs/board-reference.json",
+  "coordinateSystem": {
+    "kind": "right-handed-3d",
+    "conversionFromBoardRef": "x_model = x_cad, y_model = pcb.lengthY - y_cad, z_model = z",
+    "note": "All coordinates inside openings/cooling/lip/lug sections below are already in 3D RIGHT-HANDED model coordinates (main IO at Y=75, GPIO/eDP/PH2.0 at Y=0, X=0 TF/MIPI/CSI, X=110 Buttons/LED/WiFi, +Z up toward component side)."
+  },
   "manufacturing": {
     "process": "FDM",
-    "printer": "Bambu Lab X1 Carbon",
+    "printer": "Bambu Lab X1 Carbon 0.4 nozzle",
     "nozzleMm": 0.4,
     "layerHeightMm": 0.2,
-    "materialRef": "Generic PETG (GFG99, AMS slot 4 in local BambuStudio.conf)",
-    "supportRequired": false,
-    "buildOrientation": {
-      "bottomShell": "exterior base flat on bed (Z_world = -7.4 -> Z_bed = 0)",
-      "topLid": "flipped 180 deg around X so exterior roof sits flat on bed (Z_world = 26.5 -> Z_bed = 0)"
-    }
+    "wallLoops": 4,
+    "wallGenerator": "arachne",
+    "detectThinWall": 1,
+    "topShellLayers": 5,
+    "bottomShellLayers": 5,
+    "sparseInfillDensity": "20%",
+    "sparseInfillPattern": "gyroid",
+    "enableSupport": 0,
+    "brimType": "no_brim",
+    "bedType": "Textured PEI Plate",
+    "filamentPreset": "Generic PETG",
+    "filamentIdRef": "GFG99",
+    "filamentColorHex": "#3B82F6",
+    "plateGapMm": 10.0,
+    "materialRefNote": "Local BambuStudio.conf maps AMS slot 4 to GFG99 (Generic PETG); CLI single-material 3MF assigns tray 1 — select AMS 4 and re-slice in Bambu Studio before printing."
   },
   "shell": {
     "wall": 2.4,
     "floor": 2.4,
     "lid": 2.4,
     "pcbGapX": 2.6,
-    "pcbGapYFront": 1.2,
-    "pcbGapYBack": 2.6,
+    "pcbGapRearY": 2.4,
+    "pcbGapIoY": 1.2,
     "innerCornerRadius": 2.4,
     "outerCornerRadius": 4.8,
     "bottomClearance": 5.0,
     "pcbThickness": 1.6,
-    "topClearance": 22.5,
+    "topClearance": 25.5,
     "partingPlaneZ": 1.6,
-    "fitTolerance": 0.2,
     "arcSegments": 12
   },
   "pcbStandoffs": {
-    "outerDiameter": 6.0,
+    "outerDiameter": 6.4,
     "pilotBoreDiameter": 2.5,
-    "boreDepth": 5.0,
+    "boreDepth": 4.8,
     "lidStopOuterDiameter": 5.0,
-    "lidStopBottomZ": 3.8,
-    "note": "Pilot 2.5 mm fits M2.5/M3 verification safely without splitting 6.0 mm bosses; lid anti-lift stops sit 2.2 mm above PCB top to clear pan-head screw heads."
+    "lidStopFlareDiameter": 6.4,
+    "lidStopFlareHeight": 2.0,
+    "lidStopBottomZ": 4.4,
+    "note": "Pilot 2.5 mm fits M2.5/M3 verification safely; if actual PCB uses M3 screws, chase pilot hole lightly with Ø2.7-2.8 mm drill bit before driving to prevent splitting. Lid stops end at Z=4.4 mm (2.8 mm above PCB top) to clear standard M3 pan-head screw heads (~2.3-2.4 mm)."
   },
   "caseFasteners": {
-    "spec": "4x M3x16 socket-head cap screw + 4x M3 DIN 934 hex nut (side-entry captive)",
+    "spec": "4x M3/ST2.9 cup-head (socket-head) self-tapping screws (12~18 mm, recommended M3x16 / ST2.9x16); zero hex nuts required",
     "lugCentersXY": [[-9.2, 1.4], [119.2, 1.4], [-9.2, 73.6], [119.2, 73.6]],
-    "lugRadius": 5.0,
+    "lugRadius": 5.2,
     "screwClearanceDiameter": 3.4,
     "counterboreDiameter": 6.6,
     "counterboreDepth": 3.5,
-    "nutPocketBottomZ": 5.6,
-    "nutPocketHeight": 2.8,
-    "nutWidthAcrossFlats": 5.75,
-    "upperBoreTopZ": 14.0
+    "counterboreSacrificialThickness": 0.2,
+    "selfTapPilotDiameter": 2.5,
+    "selfTapLeadInRadius": 1.8,
+    "selfTapLeadInHeight": 0.8,
+    "upperBoreTopZ": 16.0
   },
-  "alignmentLip": {
+  "alignmentLips": {
     "width": 1.0,
-    "height": 1.6,
+    "height": 1.8,
     "clearance": 0.2,
-    "style": "inner-locating-lip on bottom shell (0.2 mm slip fit inside full 2.4 mm solid top-lid wall)"
+    "rootChamfer": 1.0,
+    "segments": [
+      { "side": "-X", "start": 2.0, "end": 6.5, "note": "lower-left corner solid wall (below TF slot and finger scoop)" },
+      { "side": "-X", "start": 60.0, "end": 67.5, "note": "upper-left corner solid wall (above MIPI slot, clear of top-left lug)" },
+      { "side": "-Y", "start": 0.2, "end": 3.6, "note": "rear-left corner solid wall (straight section, 1.4 mm clear of GPIO bay)" },
+      { "side": "-Y", "start": 93.5, "end": 108.0, "note": "rear-right corner solid wall (right of PH2.0 bay)" }
+    ]
   },
   "openings": {
-    "frontMainIoLeftBay": { "xMin": 5.0, "xMax": 64.9, "zMin": 1.2, "zMax": 14.6, "comment": "DC 12V + USB-C OTG + 3.5mm + HDMI (clears full molded plug boots)" },
-    "frontMainIoRightBay": { "xMin": 67.5, "xMax": 102.0, "zMin": 1.2, "zMax": 18.6, "comment": "Dual stacked USB2/3 + RJ45 (2.6 mm mullion separates HDMI bay)" },
-    "leftMipiAndCsi": { "yMin": 16.5, "yMax": 37.5, "zMin": -2.6, "zMax": 6.2, "comment": "Top MIPI/LVDS LCD 30-pin + bottom MIPI CSI 22-pin FPC" },
-    "leftTfCard": { "yMin": 50.5, "yMax": 66.5, "zMin": 1.2, "zMax": 6.4, "comment": "MicroSD push-push access" },
-    "backGpio": { "xMin": 6.5, "xMax": 45.4, "zMin": 1.6, "zMax": 13.1, "comment": "2x15 2.54mm GPIO header ribbon/wire access" },
-    "backEdp": { "xMin": 48.0, "xMax": 65.2, "zMin": 1.6, "zMax": 6.1, "comment": "eDP LCD 30-pin FPC" },
-    "backPh20Pair": { "xMin": 67.8, "xMax": 90.0, "zMin": 1.6, "zMax": 9.1, "comment": "RS232 + USB2.0 PH2.0 4-pin" },
-    "rightButtons": { "yMin": 8.0, "yMax": 23.0, "zMin": 1.2, "zMax": 7.6, "comment": "RST / RECOVERY / POWER tactile keys" },
-    "rightLedSlot": { "yMin": 44.2, "yMax": 50.3, "zMin": 1.6, "zMax": 5.6, "comment": "PWR + SYS status LEDs side view" },
-    "rightWifiAntenna": { "yMin": 53.0, "yMax": 66.5, "zMin": 1.2, "zMax": 6.6, "comment": "Dual IPEX/U.FL WiFi/BT coaxial exits" }
+    "ioEdgeMainBay": { "side": "+Y", "xMin": 4.6, "xMax": 103.5, "zMin": -2.2, "zMax": 19.6, "comment": "Single rigid wide IO bay (DC 12V + Type-C + 3.5mm + HDMI + Dual USB-A + RJ45); zero fragile cantilevered mullions; sill lowered to Z=-2.2 to clear thick HDMI/Type-C/3.5mm boots and RJ45 bottom latch." },
+    "rearEdgeHeaderBay": { "side": "-Y", "xMin": 5.0, "xMax": 91.5, "zMin": -0.6, "zMax": 14.0, "comment": "Single rigid wide rear bay (30Pin GPIO + eDP 30Pin FPC + RS232/USB2.0 PH2.0); generous flip-lock and DuPont/IDC clearance." },
+    "leftTfAndAuxBay": { "side": "-X", "yMin": 8.5, "yMax": 36.0, "zMin": -0.2, "zMax": 7.0, "scoopCenterY": 16.5, "scoopWidth": 15.0, "scoopDepth": 1.6, "comment": "Unified MicroSD push-push slot + SPK/MIC (Y=25.8) + RTC/FAN (Y=33.0) cable pass-through + outer finger scoop at TF" },
+    "leftMipiAndCsi": { "side": "-X", "yMin": 39.0, "yMax": 58.0, "zMin": -3.2, "zMax": 6.6, "comment": "Top MIPI/LVDS LCD 30-pin + bottom MIPI CSI 22-pin FPC" },
+    "rightWifiAntenna": { "side": "+X", "yMin": 8.5, "yMax": 22.0, "zMin": 1.2, "zMax": 6.6, "comment": "Dual IPEX/U.FL WiFi/BT coaxial exits" },
+    "rightLedSlot": { "side": "+X", "yMin": 24.8, "yMax": 30.8, "zMin": 1.6, "zMax": 5.6, "comment": "PWR + SYS status LEDs side view" },
+    "rightButtons": { "side": "+X", "yMin": 52.0, "yMax": 67.0, "zMin": -0.2, "zMax": 8.0, "scoopWidth": 15.0, "scoopDepth": 1.6, "comment": "RST / RECOVERY / POWER tactile keys + outer finger scoop" }
   },
   "cooling": {
-    "topFanCenterXY": [64.5, 44.5],
-    "topFanGrillRadius": 20.0,
+    "topFanCenterXY": [64.5, 30.5],
     "topFanHolePitch": 32.0,
     "topFanHoleDiameter": 3.3,
-    "topLedSightHolesXY": [[108.0, 45.6], [108.0, 48.9]],
-    "topLedSightHoleDiameter": 2.2,
-    "slotWidthTop": 3.0,
-    "slotPitchTop": 5.6,
-    "slotWidthSide": 2.2,
-    "slotPitchSide": 4.4,
-    "slotWidthBottom": 3.0,
-    "slotPitchBottom": 7.5
+    "topFanSlots": [
+      { "dy": -15.6, "halfLen": 8.5, "width": 3.0 },
+      { "dy": -10.4, "halfLen": 14.0, "width": 3.0 },
+      { "dy": -5.2, "halfLen": 16.0, "width": 3.0 },
+      { "dy": 0.0, "halfLen": 16.0, "width": 3.0 },
+      { "dy": 5.2, "halfLen": 16.0, "width": 3.0 },
+      { "dy": 10.4, "halfLen": 14.0, "width": 3.0 },
+      { "dy": 15.6, "halfLen": 8.5, "width": 3.0 }
+    ],
+    "topPmicSlots": { "xList": [20.0, 26.5, 33.0], "yMin": 22.0, "yMax": 48.0, "width": 2.6 },
+    "topPhySlots": { "xList": [95.0, 101.5], "yMin": 34.0, "yMax": 50.0, "width": 2.6 },
+    "topLedSightHolesXY": [[108.0, 29.4], [108.0, 26.1]],
+    "topLedSightHoleDiameter": 2.1,
+    "bottomIntakeSlots": { "xList": [24.0, 32.0, 40.0, 48.0, 56.0, 64.0, 72.0, 80.0, 88.0], "yMin": 16.0, "yMax": 56.0, "width": 3.0 },
+    "sideVents": {
+      "slotWidth": 2.6,
+      "bottomShell": [
+        { "side": "-X", "centers": [28.0, 34.0], "zMin": -4.0, "zMax": -0.2 },
+        { "side": "+X", "centers": [35.0, 41.0, 47.0], "zMin": -4.0, "zMax": -0.2 }
+      ],
+      "topLid": [
+        { "side": "-X", "centers": [28.0, 34.0], "zMin": 9.5, "zMax": 23.0 },
+        { "side": "+X", "centers": [35.0, 41.0, 47.0], "zMin": 6.0, "zMax": 23.5 },
+        { "side": "-Y", "centers": [96.0, 102.0], "zMin": 6.0, "zMax": 23.5 }
+      ]
+    }
+  },
+  "referenceAssumptions": {
+    "pcbRefHoleRadius": 1.5,
+    "heatsinkBaseZ": 1.6,
+    "heatsinkHeight": 12.2,
+    "fanHeight": 10.0,
+    "fanBoreRadius": 18.0,
+    "fanHubRadius": 7.0,
+    "screwHeadRadius": 2.75,
+    "screwHeadHeight": 3.0,
+    "screwShaftRadius": 1.5,
+    "screwLength": 16.0,
+    "plugSweepOutMm": 25.0
+  },
+  "printChecks": {
+    "sectionLugCutY": 73.6,
+    "sectionMidYCut": 30.5,
+    "sectionRearCutX": 64.5
   }
 }

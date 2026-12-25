@@ -14,14 +14,12 @@
     "v12TopPhoto": "https://tanzhtanzh.oss-cn-shenzhen.aliyuncs.com/img/image-20261030155447658.png",
     "v12FanPhoto": "https://tanzhtanzh.oss-cn-shenzhen.aliyuncs.com/img/image-20261102142918948.png",
     "v12ButtonAntennaPhoto": "https://tanzhtanzh.oss-cn-shenzhen.aliyuncs.com/img/image-20261102150251253.png",
-    "checkedOn": "2026-12-25",
-    "method": "OEM labelled dimensions calibrated at 4.0067 x 4.0084 px/mm on orthographic K11C_V1.1 CAD PNG; spans cross-checked against K11C_V1.2 photos with +/-0.5 to 1.0 mm uncertainty."
+    "checkedOn": "2026-12-26",
+    "method": "OEM V1.1 CAD drawing uses 2D screen coords (+X right, +Y down). All coordinates here are stored in CAD coords and converted to 3D right-handed coordinates via y_model = 75.0 - y_cad (det = +1) inside scripts/build_enclosure_shapes.py, verified by direct top-down overlay."
   },
   "coordinates": {
-    "xyOrigin": "upper-left board-outline corner in component-side OEM drawing",
-    "xPositive": "along external connector edge toward Ethernet",
-    "yPositive": "toward opposite long edge",
-    "zPositive": "toward component side",
+    "storageConvention": "OEM 2D CAD top-down coordinates (origin at upper-left corner of dim_drawing.png, +X right toward Ethernet, +Y down toward GPIO)",
+    "modelRightHandedTransform": "x_model = x_cad, y_model = pcb.lengthY - y_cad, z_model = z (Z=0 PCB underside, +Z toward component side). Thus (+X) x (+Y) = (+Z), matching real board top-down view without mirroring.",
     "zDatum": "PCB underside (Z = 0.0)"
   },
   "pcb": {
@@ -33,12 +31,12 @@
     "cornerRadius": 3.2,
     "keepoutPadDiameterGridEstimate": 6.49,
     "holeDiameter": null,
-    "holeDiameterNote": "Unlabelled in OEM CAD; V1.2 photos show pan-head screws filling most of the 6.2 mm corner zone (consistent with M3 or M2.5; verify with calipers).",
+    "holeDiameterNote": "Unlabelled in OEM CAD; V1.2 photos show pan-head screws filling most of the 6.2 mm corner zone (consistent with M3 or M2.5; verify with calipers). Reference PCB model draws nominal Ø3.0 mm clearance hole only for visual reference.",
     "thicknessAssumed": 1.6,
     "thicknessVerified": false
   },
   "mainConnectorEdgeReference": {
-    "provenance": "OEM labelled center X positions; body widths and heights are grid-read / standard-connector envelopes pending caliper verification.",
+    "note": "CAD Y = 0.0 edge (model RHS Y = 75.0). OEM labelled X centers; body widths/heights/protrusions are grid-read/standard envelopes pending caliper verification.",
     "positionsX": {
       "dc12V": 11.6,
       "usbTypeCOtg": 24.8,
@@ -48,16 +46,16 @@
       "ethernet": 93.4
     },
     "envelopesApprox": {
-      "dc12V": { "xMin": 7.0, "xMax": 16.2, "protrusionY": -3.0, "heightAbovePcb": 11.0, "spec": "DC 5.5x2.1 mm barrel jack" },
-      "usbTypeCOtg": { "xMin": 20.3, "xMax": 29.3, "protrusionY": -1.8, "heightAbovePcb": 3.3, "spec": "USB2.0 Type-C OTG" },
-      "earphone": { "xMin": 34.9, "xMax": 40.9, "protrusionY": -2.5, "heightAbovePcb": 5.5, "spec": "3.5 mm 4-pole audio jack" },
-      "hdmi": { "xMin": 47.2, "xMax": 62.2, "protrusionY": -1.5, "heightAbovePcb": 6.0, "spec": "Full-size HDMI Type-A" },
-      "stackedUsbTypeA": { "xMin": 68.5, "xMax": 82.5, "protrusionY": -3.5, "heightAbovePcb": 16.0, "spec": "Dual stacked USB2.0/USB3.0 Type-A (tallest board port)" },
-      "ethernet": { "xMin": 85.5, "xMax": 101.5, "protrusionY": -2.5, "heightAbovePcb": 13.8, "spec": "1000M RJ45 MagJack" }
+      "dc12V": { "xMin": 7.0, "xMax": 16.2, "depthIn": 13.0, "protrusionOut": 3.0, "heightAbovePcb": 11.0, "plugW": 12.0, "plugH": 12.0, "plugCenterZ": 7.1, "spec": "DC 5.5x2.1 mm barrel jack" },
+      "usbTypeCOtg": { "xMin": 20.3, "xMax": 29.3, "depthIn": 9.0, "protrusionOut": 1.8, "heightAbovePcb": 3.3, "plugW": 12.5, "plugH": 8.0, "plugCenterZ": 3.25, "spec": "USB2.0 Type-C OTG" },
+      "earphone": { "xMin": 34.9, "xMax": 40.9, "depthIn": 12.0, "protrusionOut": 0.5, "heightAbovePcb": 5.5, "plugW": 10.0, "plugH": 10.0, "plugCenterZ": 4.35, "spec": "3.5 mm 4-pole audio jack (nearly flush on V1.2 photo)" },
+      "hdmi": { "xMin": 47.2, "xMax": 62.2, "depthIn": 12.0, "protrusionOut": 1.5, "heightAbovePcb": 6.0, "plugW": 21.0, "plugH": 12.5, "plugCenterZ": 4.6, "spec": "Full-size HDMI Type-A" },
+      "stackedUsbTypeA": { "xMin": 68.5, "xMax": 82.5, "depthIn": 14.0, "protrusionOut": 3.5, "heightAbovePcb": 16.0, "plugW": 16.5, "plugH": 16.5, "plugCenterZ": 9.6, "spec": "Dual stacked USB2.0/USB3.0 Type-A (tallest board port)" },
+      "ethernet": { "xMin": 85.5, "xMax": 101.5, "depthIn": 16.0, "protrusionOut": 2.5, "heightAbovePcb": 13.8, "plugW": 16.5, "plugH": 15.0, "plugCenterZ": 8.5, "spec": "1000M RJ45 MagJack" }
     }
   },
   "leftEdgeReference": {
-    "provenance": "OEM labelled Y positions from Y=0; widths/heights estimated from CAD grid and V1.2 photos.",
+    "note": "CAD X = 0.0 edge (model RHS X = 0.0); Y values below are CAD Y.",
     "mipiLvdsLcdY": 26.6,
     "mipiLvdsLcdSpanY": [17.5, 35.5],
     "rtcAndFanY": 42.0,
@@ -67,9 +65,9 @@
     "undersideMipiCsiCameraSpanY": [21.0, 36.0]
   },
   "bottomEdgeReference": {
-    "provenance": "OEM labelled X positions from X=0; widths/heights estimated from CAD grid and V1.2 photos.",
+    "note": "CAD Y = 75.0 edge (model RHS Y = 0.0); X values below are CAD X.",
     "gpio30PinX": 26.5,
-    "gpio30PinSpanX": [7.5, 45.5],
+    "gpio30PinSpanX": [7.45, 45.55],
     "gpio30PinHeightAbovePcbApprox": 8.5,
     "edpLcdX": 56.7,
     "edpLcdSpanX": [48.0, 65.5],
@@ -79,7 +77,7 @@
     "usb20Ph20SpanX": [78.5, 89.0]
   },
   "rightEdgeReference": {
-    "provenance": "OEM labelled Y positions from Y=0.",
+    "note": "CAD X = 110.0 edge (model RHS X = 110.0); Y values below are CAD Y.",
     "rstButtonY": 10.5,
     "recoveryButtonY": 15.5,
     "powerButtonY": 20.5,
@@ -90,13 +88,15 @@
     "wifiIpexAntennasSpanY": [54.0, 66.0]
   },
   "thermalAndFanReference": {
-    "provenance": "Grid-estimated from official V1.2 fan photo (image-20261102142918948.png) calibrated to 110x75 mm PCB.",
+    "provenance": "Grid-estimated from official V1.2 fan photo (image-20261102142918948.png) calibrated to 110x75 mm PCB. Coordinates in CAD Y.",
     "fanModelObserved": "40x40 mm square fan (likely 4010 or 4007), MX1.25 2-pin 5V",
     "fanCenterXY": [64.5, 44.5],
     "fanSizeXY": [40.0, 40.0],
+    "heatsinkHeightAbovePcbAssumed": 12.2,
+    "fanHeightAssumed": 10.0,
     "heatsinkAndFanHeightAbovePcb": null,
-    "heatsinkAndFanHeightAssumedMax": 21.5,
-    "heatsinkAndFanHeightNote": "Assumes ~1.2 mm SoC + ~10 mm heatsink + ~10 mm 4010 fan; enclosure gives 22.5 mm internal headroom above PCB top."
+    "heatsinkAndFanHeightAssumedMax": 22.2,
+    "heatsinkAndFanHeightNote": "Conservative envelope: ~1.2 mm SoC + ~10-11 mm heatsink/pad + ~10 mm 4010 fan = 22.2 mm; enclosure provides 25.5 mm headroom above PCB top for fan screws and cable routing."
   },
   "measuredActualBoard": {
     "revision": null,
