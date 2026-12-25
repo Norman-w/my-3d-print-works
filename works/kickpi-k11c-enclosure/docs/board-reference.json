@@ -1,0 +1,54 @@
+{
+  "kind": "board-mechanical-reference",
+  "status": "vendor-reference-only; not verified against actual purchased board",
+  "model": "KICKPI K11C RK3566",
+  "drawingRevision": "K11C_V1.1",
+  "units": "mm",
+  "source": {
+    "manual": "https://doc.kickpi.cn/Products/Beginner-Guide/KICKPI-K11C/",
+    "manualEnglish": "https://doc.kickpi.com/products/beginner_guide/kickpi_k11c/",
+    "dimensionDrawing": "https://tanzhtanzh.oss-cn-shenzhen.aliyuncs.com/img/image-20261030153928490.png",
+    "interfacePhoto": "https://tanzhtanzh.oss-cn-shenzhen.aliyuncs.com/img/image-20261123163037593.png",
+    "checkedOn": "2026-12-25",
+    "method": "Visually inspected published OEM PNG drawings. No pixel-derived unlabelled dimensions."
+  },
+  "coordinates": {
+    "xyOrigin": "upper-left board-outline corner in component-side OEM drawing",
+    "xPositive": "along external connector edge toward Ethernet",
+    "yPositive": "toward opposite long edge",
+    "zPositive": "toward component side",
+    "zDatum": "PCB underside, to be confirmed by measurement"
+  },
+  "pcb": {
+    "widthX": 110.0,
+    "lengthY": 75.0,
+    "mountingHoleCenterInsetX": 3.1,
+    "mountingHoleCenterInsetY": 3.1,
+    "mountingHoleCentersXY": [[3.1, 3.1], [106.9, 3.1], [3.1, 71.9], [106.9, 71.9]],
+    "cornerRadius": 3.2,
+    "holeDiameter": null,
+    "thickness": null
+  },
+  "mainConnectorEdgeReference": {
+    "note": "Nominal X dimension-line positions from OEM top drawing, matched visually to connector ordering in OEM interface photo. Not verified aperture widths or Z heights.",
+    "positionsX": {
+      "dc12V": 11.6,
+      "usbTypeCOtg": 24.8,
+      "earphone": 37.9,
+      "hdmi": 54.7,
+      "stackedUsbTypeA": 75.5,
+      "ethernet": 93.4
+    }
+  },
+  "measuredActualBoard": {
+    "revision": null,
+    "mountingHoleDiameter": null,
+    "pcbThickness": null,
+    "maxComponentHeightTop": null,
+    "maxComponentHeightBottom": null,
+    "heatsinkEnvelope": null,
+    "connectorAndMatedPlugClearanceEnvelopes": null,
+    "antennaAndCableEnvelope": null
+  },
+  "procurementEvidence": "Not verified: the local purchase MCP browser bridge was disconnected."
+}
