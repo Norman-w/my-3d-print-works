@@ -12,7 +12,7 @@
 | 浇注工具 | PU AB 胶电钻搅拌棒：Ø10 mm 夹持段、三叶轴流桨和近底搅拌结构 | [打开](works/tools/pu-mixer/README.md) | — | — |
 | 工具 / 收纳 | 折叠式硅胶批头软盒：相向 C 槽、混合错位、紧凑渐变铰链、圆孔蘑菇按扣（v0.6 候选，3MF 切片通过） | [打开](works/silicone-bit-roll/README.md) | <img src="works/silicone-bit-roll/output/previews/mixed/layout.png" alt="折叠式硅胶批头软盒" width="180"> | — |
 | 打印机配件 | X1 Carbon 硅胶减振脚座：低矮宽底，PETG 三种可换承压盘与 TPU 对照试样（实物待试配） | [打开](works/x1c-silicone-feet/README.md) | <img src="works/x1c-silicone-feet/output/previews/x1c_feet_v0.2_isometric_axes.png" alt="X1C 硅胶减振脚座" width="180"> | — |
-| 设备保护 | KICKPI K11C 广告机外壳：原厂二维资料已核，待实物三维净空与建模 | [打开](works/kickpi-k11c-enclosure/README.md) | — | — |
+| 设备保护 | KICKPI K11C 广告机外壳：底壳+顶盖分体、4×M3 侧插螺母、散热风道与 4010 兼容（v1.1，X1C PETG/AMS4 切片通过，待实物核对） | [打开](works/kickpi-k11c-enclosure/README.md) | <img src="works/kickpi-k11c-enclosure/output/previews/kickpi_k11c_v1.1_isometric_axes.png" alt="KICKPI K11C 广告机外壳" width="180"> | — |
 
 > 收录标准：优先收录体量较小、生活中直接使用、以 3D 打印件为主体的作品。大型体育设备、复杂机构、电路和完整业务工程保留在原仓库，不进入这里。智能拖挂房车项目也保持在原仓库。
 

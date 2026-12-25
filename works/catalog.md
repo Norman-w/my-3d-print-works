@@ -8,6 +8,6 @@
 | PU AB 胶电钻搅拌棒 | 浇注工具 / 低速混合 | [`tools/pu-mixer/README.md`](tools/pu-mixer/README.md) | — |
 | 卷收式硅胶批头架 | 工具 / 收纳 / 试模 | [`silicone-bit-roll/README.md`](silicone-bit-roll/README.md) | — |
 | X1 Carbon 硅胶减振脚座 | 打印机配件 / 翻模试样 | [`x1c-silicone-feet/README.md`](x1c-silicone-feet/README.md) | — |
-| KICKPI K11C 广告机外壳 | 设备保护 / 散热（concept） | [`kickpi-k11c-enclosure/README.md`](kickpi-k11c-enclosure/README.md) | — |
+| KICKPI K11C 广告机外壳 | 设备保护 / 散热（sliced） | [`kickpi-k11c-enclosure/README.md`](kickpi-k11c-enclosure/README.md) | — |
 
 总览和缩略图见仓库根目录 [`README.md`](../README.md)。大型体育设备、复杂机构和智能拖挂房车项目保持在原仓库，不在此索引中。

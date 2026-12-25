@@ -1,0 +1,11 @@
+3MF SHA256: 518fe1d721295222db2a70f3789a0119d35eedff98c530faf3e0db8c66c86705
+Bambu Studio 02.09.02.65 CLI: slice all plates exit 0
+Plates: 1 | Objects on plate 1: 2
+Printer: Bambu Lab X1 Carbon 0.4 nozzle | Process: 0.20mm Standard @BBL X1C
+Filament: ['Generic PETG'] (filament_ids=['GFG99'], AMS4 in local BambuStudio.conf = GFG99 Generic PETG)
+Bed: Textured PEI Plate | layer_height=0.2 mm | walls=4 | top/bottom=5/5 | infill=20% gyroid | support=0
+Objects outside plate: false | Support used: false
+Estimated time (s): 10078 | Weight (g): 83.90
+Filament breakdown: [{"id": "1", "tray_info_idx": "GFG99", "type": "PETG", "color": "#00AE42", "used_m": "27.47", "used_g": "83.90", "group_id": "0", "nozzle_diameter": "0.40", "volume_type": "Standard", "used_for_object": "true", "used_for_support": "false", "directly_used": "true", "total_load_time": "0.00", "total_unload_time": "0.00"}]
+Note: No G-code stored in repository or sent to printer. Verify physical AMS 4 spool color/brand/dryness and plate type in Bambu Studio before printing.
+Physical caliper fit, fastener torque, thermal soak, and long-term durability remain pending.

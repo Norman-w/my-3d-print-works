@@ -1,0 +1,36 @@
+KICKPI K11C 广告机外壳 (v1.1) 网格与干涉检查
+Generated: 2026-12-25T15:19:24Z
+Source SHA256:
+dbd5018ff8d2ae08e0df0ccfbf38e26f67f95e7c4345761a088f79c2c0875420  params/enclosure-params.json
+b790433a0c82a065ecfa4439eaaa608f5c8f4834a6c39b8d0a66e24dd0309e54  docs/board-reference.json
+1a8cbcada85f867fd688fb4c0fb82589b1831c2bb2d3056fbe9b370e5083a444  parts/bottom-shell.scad
+ffb5ee046673e28f527db90f04f045bd59708a3aec01a13b38d2aa5833ca8dde  parts/top-lid.scad
+ed5f1b0a9ceed3d2d7fdb80c5f92552dd659645dfee55365582421820c08eba0  component-composition.scad
+
+=== 可打印 STL 拓扑检查 (print-bed oriented) ===
+文件: /Users/norman/CodexProjects/my-3d-print-works/works/kickpi-k11c-enclosure/output/3d-print/kickpi_k11c_bottom_shell_v1.1.stl
+格式: binary | 单位: 未知（STL 不携带单位）
+三角形: 4288 | 唯一顶点: 2106
+包围盒尺寸: [138.39999675750732, 83.59999990463257, 10.600000381469727]
+表面积: 28188.199986
+体积绝对值: 30202.018584
+拓扑: watertight=True 退化面=0 边界边=0 非流形边=0 方向不一致边=0
+---
+文件: /Users/norman/CodexProjects/my-3d-print-works/works/kickpi-k11c-enclosure/output/3d-print/kickpi_k11c_top_lid_v1.1.stl
+格式: binary | 单位: 未知（STL 不携带单位）
+三角形: 4930 | 唯一顶点: 2399
+包围盒尺寸: [138.39999675750732, 83.59999990463257, 24.899999618530273]
+表面积: 38491.321423
+体积绝对值: 45052.152715
+拓扑: watertight=True 退化面=0 边界边=0 非流形边=0 方向不一致边=0
+
+=== 装配坐标 9 组布尔干涉检查 ===
+PASS CLEAR: bot_world vs lid_world (0 overlap volume)
+PASS CLEAR: bot_world vs k11c-pcb (0 overlap volume)
+PASS CLEAR: lid_world vs k11c-pcb (0 overlap volume)
+PASS CLEAR: bot_world vs k11c-connectors (0 overlap volume)
+PASS CLEAR: lid_world vs k11c-connectors (0 overlap volume)
+PASS CLEAR: bot_world vs k11c-heatsink-fan (0 overlap volume)
+PASS CLEAR: lid_world vs k11c-heatsink-fan (0 overlap volume)
+PASS CLEAR: bot_world vs m3-fasteners (0 overlap volume)
+PASS CLEAR: lid_world vs m3-fasteners (0 overlap volume)

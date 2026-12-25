@@ -1,0 +1,114 @@
+{
+  "schema": 1,
+  "projectRoot": ".",
+  "objects": [
+    {
+      "path": "parts",
+      "kind": "container",
+      "status": "active",
+      "displayName": "parts",
+      "source": null,
+      "artifacts": [],
+      "placeholderFiles": [],
+      "release": null
+    },
+    {
+      "path": "parts/bottom-shell",
+      "kind": "part",
+      "status": "draft",
+      "displayName": "\u5E95\u58F3\uFF08Bottom Shell\uFF09",
+      "source": {
+        "path": "parts/bottom-shell.scad",
+        "fingerprint": "858f921aa899186ea0cbdb5ca8d5c1212a0ca43c962494ff2b2ae7ffdddfc676"
+      },
+      "artifacts": [],
+      "placeholderFiles": [],
+      "release": null
+    },
+    {
+      "path": "parts/top-lid",
+      "kind": "part",
+      "status": "draft",
+      "displayName": "\u9876\u76D6\uFF08Top Lid\uFF09",
+      "source": {
+        "path": "parts/top-lid.scad",
+        "fingerprint": "647c3ee11e661f61018c44b02812819c360d22339dee31c7ac34778241cb7792"
+      },
+      "artifacts": [],
+      "placeholderFiles": [],
+      "release": null
+    },
+    {
+      "path": "reference",
+      "kind": "container",
+      "status": "active",
+      "displayName": "reference",
+      "source": null,
+      "artifacts": [],
+      "placeholderFiles": [],
+      "release": null
+    },
+    {
+      "path": "reference/parts",
+      "kind": "container",
+      "status": "active",
+      "displayName": "parts",
+      "source": null,
+      "artifacts": [],
+      "placeholderFiles": [],
+      "release": null
+    },
+    {
+      "path": "reference/parts/k11c-connectors",
+      "kind": "part",
+      "status": "draft",
+      "displayName": "K11C \u63A5\u53E3\u4E0E\u6309\u952E\u5305\u7EDC\u53C2\u8003",
+      "source": {
+        "path": "reference/parts/k11c-connectors.scad",
+        "fingerprint": "5f190350e7f820becd3b4242c2f1a23ce05102fbe90c393924404442b7f54361"
+      },
+      "artifacts": [],
+      "placeholderFiles": [],
+      "release": null
+    },
+    {
+      "path": "reference/parts/k11c-heatsink-fan",
+      "kind": "part",
+      "status": "draft",
+      "displayName": "RK3566 \u6563\u70ED\u7247\u4E0E 4010 \u98CE\u6247\u53C2\u8003",
+      "source": {
+        "path": "reference/parts/k11c-heatsink-fan.scad",
+        "fingerprint": "f177defbeec2099286a2239b57a2c880e8f769851d8a45a8ccf0c5a7abc0e3e4"
+      },
+      "artifacts": [],
+      "placeholderFiles": [],
+      "release": null
+    },
+    {
+      "path": "reference/parts/k11c-pcb",
+      "kind": "part",
+      "status": "draft",
+      "displayName": "K11C PCB \u53C2\u8003\u677F (110x75x1.6)",
+      "source": {
+        "path": "reference/parts/k11c-pcb.scad",
+        "fingerprint": "743d172f52107b1b45b546fb8c47d647afb672b2716d2cdb3a0644e9344fb261"
+      },
+      "artifacts": [],
+      "placeholderFiles": [],
+      "release": null
+    },
+    {
+      "path": "reference/parts/m3-fasteners",
+      "kind": "part",
+      "status": "draft",
+      "displayName": "M3x16 \u87BA\u9489\u4E0E\u516D\u89D2\u87BA\u6BCD\u53C2\u8003",
+      "source": {
+        "path": "reference/parts/m3-fasteners.scad",
+        "fingerprint": "b587fb27690bca7e417b7159b52b3ce6957fae70d7d286db26862abea2c11a5b"
+      },
+      "artifacts": [],
+      "placeholderFiles": [],
+      "release": null
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "directories": {
+    "reference": {
+      "displayName": "\u53C2\u8003\u5305\u7EDC\u4EF6\uFF08\u4E0D\u53C2\u4E0E\u6253\u5370/BOM\uFF09",
+      "containerType": "bundle"
+    },
+    "reference/parts": {
+      "displayName": "\u53C2\u8003\u4EF6\u5B9A\u4E49",
+      "containerType": "bundle"
+    }
+  }
+}

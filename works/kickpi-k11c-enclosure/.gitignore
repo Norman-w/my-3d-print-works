@@ -1,0 +1,7 @@
+# Norman Device Design Studio 运行态 SQLite 与视图缓存（不入库；可通过 scripts/build_enclosure_shapes.py --replay-mcp 重建）
+.ndds/design-factory.db
+.ndds/design-factory.db-wal
+.ndds/design-factory.db-shm
+.ndds/design-factory.db-journal
+component-composition.view-state.json
+output/scenes/

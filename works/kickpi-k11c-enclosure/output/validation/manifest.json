@@ -1,0 +1,86 @@
+{
+  "schema": "k11c.print-package.v1",
+  "version": "v1.1",
+  "units": "mm",
+  "printer": "Bambu Lab X1 Carbon 0.4 nozzle",
+  "materialReference": "Generic PETG (GFG99, AMS slot 4 ref)",
+  "sources": {
+    "boardReference": {
+      "path": "docs/board-reference.json",
+      "sha256": "b790433a0c82a065ecfa4439eaaa608f5c8f4834a6c39b8d0a66e24dd0309e54"
+    },
+    "enclosureParams": {
+      "path": "params/enclosure-params.json",
+      "sha256": "dbd5018ff8d2ae08e0df0ccfbf38e26f67f95e7c4345761a088f79c2c0875420"
+    },
+    "composition": {
+      "path": "component-composition.scad",
+      "sha256": "ed5f1b0a9ceed3d2d7fdb80c5f92552dd659645dfee55365582421820c08eba0"
+    },
+    "bottomShell": {
+      "path": "parts/bottom-shell.scad",
+      "sha256": "1a8cbcada85f867fd688fb4c0fb82589b1831c2bb2d3056fbe9b370e5083a444"
+    },
+    "topLid": {
+      "path": "parts/top-lid.scad",
+      "sha256": "ffb5ee046673e28f527db90f04f045bd59708a3aec01a13b38d2aa5833ca8dde"
+    }
+  },
+  "printableParts": [
+    {
+      "partId": "bottom-shell",
+      "stl": "output/3d-print/kickpi_k11c_bottom_shell_v1.1.stl",
+      "sha256": "76e759ef8170f38e42b2c748cf58c75bfb626f5b7b39ab8c0b841cd274254b44",
+      "quantity": 1,
+      "orientation": "exterior flat base down on bed (Z_world=-7.4 -> Z_bed=0)",
+      "supportRequired": false
+    },
+    {
+      "partId": "top-lid",
+      "stl": "output/3d-print/kickpi_k11c_top_lid_v1.1.stl",
+      "sha256": "9c6b5c00844d6f1d0221c251ff6224e07e6e2860f962970acdc9c1b013636611",
+      "quantity": 1,
+      "orientation": "flipped 180 deg around X, exterior roof down on bed (Z_world=26.5 -> Z_bed=0)",
+      "supportRequired": false
+    }
+  ],
+  "hardwareNotPrinted": [
+    {
+      "item": "M3x16 socket-head cap screw (ISO 4762)",
+      "quantity": 4,
+      "purpose": "Clamp bottom shell to top lid"
+    },
+    {
+      "item": "M3 hex nut (DIN 934, 5.5 mm AF)",
+      "quantity": 4,
+      "purpose": "Side-entry captive nuts in top-lid corner lugs"
+    },
+    {
+      "item": "M2.5 or M3 short PCB screws (reuse factory after verifying hole ID)",
+      "quantity": 4,
+      "purpose": "Optional direct PCB retention into corner standoffs"
+    },
+    {
+      "item": "Stick-on silicone feet Ø8~10 mm (optional)",
+      "quantity": 4,
+      "purpose": "Elevate bottom intake slots off desk"
+    }
+  ],
+  "plate3mf": {
+    "path": "output/3d-print/kickpi_k11c_enclosure_PETG_plate_v1.1.3mf",
+    "kind": "sliced-project-3mf (contains printer/filament/process config and slice_info; no standalone .gcode committed)",
+    "sha256": "518fe1d721295222db2a70f3789a0119d35eedff98c530faf3e0db8c66c86705",
+    "plates": 1,
+    "objects": 2,
+    "estimatedTimeSeconds": "10078",
+    "estimatedWeightGrams": "83.90",
+    "outsidePlate": "false",
+    "supportUsed": "false"
+  },
+  "pendingGates": [
+    "Verify physical board revision (V1.1 vs V1.2), hole ID (M2.5 vs M3), PCB thickness, heatsink+fan total height",
+    "Verify actual mated plug boots on DC 12V, USB-C OTG, 3.5 mm, HDMI, USB-A, RJ45, PH2.0, TF card",
+    "Confirm actual filament brand/color/dryness in X1C AMS slot 4 and PEI plate before printing",
+    "Run physical print, assembly fit, button/LED/WiFi check, and continuous ad-playback thermal test"
+  ]
+}

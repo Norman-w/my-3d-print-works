@@ -1,0 +1,85 @@
+{
+  "schema": "k11c.enclosure.params.v1",
+  "units": "mm",
+  "boardReference": "../docs/board-reference.json",
+  "manufacturing": {
+    "process": "FDM",
+    "printer": "Bambu Lab X1 Carbon",
+    "nozzleMm": 0.4,
+    "layerHeightMm": 0.2,
+    "materialRef": "Generic PETG (GFG99, AMS slot 4 in local BambuStudio.conf)",
+    "supportRequired": false,
+    "buildOrientation": {
+      "bottomShell": "exterior base flat on bed (Z_world = -7.4 -> Z_bed = 0)",
+      "topLid": "flipped 180 deg around X so exterior roof sits flat on bed (Z_world = 26.5 -> Z_bed = 0)"
+    }
+  },
+  "shell": {
+    "wall": 2.4,
+    "floor": 2.4,
+    "lid": 2.4,
+    "pcbGapX": 2.6,
+    "pcbGapYFront": 1.2,
+    "pcbGapYBack": 2.6,
+    "innerCornerRadius": 2.4,
+    "outerCornerRadius": 4.8,
+    "bottomClearance": 5.0,
+    "pcbThickness": 1.6,
+    "topClearance": 22.5,
+    "partingPlaneZ": 1.6,
+    "fitTolerance": 0.2,
+    "arcSegments": 12
+  },
+  "pcbStandoffs": {
+    "outerDiameter": 6.0,
+    "pilotBoreDiameter": 2.5,
+    "boreDepth": 5.0,
+    "lidStopOuterDiameter": 5.0,
+    "lidStopBottomZ": 3.8,
+    "note": "Pilot 2.5 mm fits M2.5/M3 verification safely without splitting 6.0 mm bosses; lid anti-lift stops sit 2.2 mm above PCB top to clear pan-head screw heads."
+  },
+  "caseFasteners": {
+    "spec": "4x M3x16 socket-head cap screw + 4x M3 DIN 934 hex nut (side-entry captive)",
+    "lugCentersXY": [[-9.2, 1.4], [119.2, 1.4], [-9.2, 73.6], [119.2, 73.6]],
+    "lugRadius": 5.0,
+    "screwClearanceDiameter": 3.4,
+    "counterboreDiameter": 6.6,
+    "counterboreDepth": 3.5,
+    "nutPocketBottomZ": 5.6,
+    "nutPocketHeight": 2.8,
+    "nutWidthAcrossFlats": 5.75,
+    "upperBoreTopZ": 14.0
+  },
+  "alignmentLip": {
+    "width": 1.0,
+    "height": 1.6,
+    "clearance": 0.2,
+    "style": "inner-locating-lip on bottom shell (0.2 mm slip fit inside full 2.4 mm solid top-lid wall)"
+  },
+  "openings": {
+    "frontMainIoLeftBay": { "xMin": 5.0, "xMax": 64.9, "zMin": 1.2, "zMax": 14.6, "comment": "DC 12V + USB-C OTG + 3.5mm + HDMI (clears full molded plug boots)" },
+    "frontMainIoRightBay": { "xMin": 67.5, "xMax": 102.0, "zMin": 1.2, "zMax": 18.6, "comment": "Dual stacked USB2/3 + RJ45 (2.6 mm mullion separates HDMI bay)" },
+    "leftMipiAndCsi": { "yMin": 16.5, "yMax": 37.5, "zMin": -2.6, "zMax": 6.2, "comment": "Top MIPI/LVDS LCD 30-pin + bottom MIPI CSI 22-pin FPC" },
+    "leftTfCard": { "yMin": 50.5, "yMax": 66.5, "zMin": 1.2, "zMax": 6.4, "comment": "MicroSD push-push access" },
+    "backGpio": { "xMin": 6.5, "xMax": 45.4, "zMin": 1.6, "zMax": 13.1, "comment": "2x15 2.54mm GPIO header ribbon/wire access" },
+    "backEdp": { "xMin": 48.0, "xMax": 65.2, "zMin": 1.6, "zMax": 6.1, "comment": "eDP LCD 30-pin FPC" },
+    "backPh20Pair": { "xMin": 67.8, "xMax": 90.0, "zMin": 1.6, "zMax": 9.1, "comment": "RS232 + USB2.0 PH2.0 4-pin" },
+    "rightButtons": { "yMin": 8.0, "yMax": 23.0, "zMin": 1.2, "zMax": 7.6, "comment": "RST / RECOVERY / POWER tactile keys" },
+    "rightLedSlot": { "yMin": 44.2, "yMax": 50.3, "zMin": 1.6, "zMax": 5.6, "comment": "PWR + SYS status LEDs side view" },
+    "rightWifiAntenna": { "yMin": 53.0, "yMax": 66.5, "zMin": 1.2, "zMax": 6.6, "comment": "Dual IPEX/U.FL WiFi/BT coaxial exits" }
+  },
+  "cooling": {
+    "topFanCenterXY": [64.5, 44.5],
+    "topFanGrillRadius": 20.0,
+    "topFanHolePitch": 32.0,
+    "topFanHoleDiameter": 3.3,
+    "topLedSightHolesXY": [[108.0, 45.6], [108.0, 48.9]],
+    "topLedSightHoleDiameter": 2.2,
+    "slotWidthTop": 3.0,
+    "slotPitchTop": 5.6,
+    "slotWidthSide": 2.2,
+    "slotPitchSide": 4.4,
+    "slotWidthBottom": 3.0,
+    "slotPitchBottom": 7.5
+  }
+}
