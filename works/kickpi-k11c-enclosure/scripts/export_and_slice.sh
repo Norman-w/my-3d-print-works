@@ -103,6 +103,7 @@ PY
     directory.meta.json \
     docs/board-reference.json \
     params/enclosure-params.json \
+    params/norman-wordmark-loops.json \
     component-composition.scad \
     .ndds/semantic-object-registry.json \
     parts/bottom-shell.scad \
@@ -458,6 +459,7 @@ src_files = [
     "directory.meta.json",
     "docs/board-reference.json",
     "params/enclosure-params.json",
+    "params/norman-wordmark-loops.json",
     "component-composition.scad",
     ".ndds/semantic-object-registry.json",
     "parts/bottom-shell.scad",

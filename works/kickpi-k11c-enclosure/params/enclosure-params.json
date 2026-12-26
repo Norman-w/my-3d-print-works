@@ -119,6 +119,16 @@
       ]
     }
   },
+  "topLogo": {
+    "enabled": true,
+    "text": "Norman",
+    "font": "DIN Alternate:style=Bold",
+    "sizeMm": 12.0,
+    "centerXY": [55.0, 63.8],
+    "depthMm": 0.4,
+    "loopsFile": "params/norman-wordmark-loops.json",
+    "note": "Concave deboss (2 layers @ 0.20 mm) on the flat +Y front strip above fan/PMIC/PHY slots; exterior face prints bed-down so embossing would raise the lid off PEI."
+  },
   "referenceAssumptions": {
     "pcbRefHoleRadius": 1.5,
     "heatsinkBaseZ": 1.6,

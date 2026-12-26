@@ -347,6 +347,24 @@ def _finger_scoop_cut(b: dict[str, float], side: str, center: float, width: floa
     raise ValueError(f"未知指槽侧: {side}")
 
 
+def _top_logo_cut(params: dict[str, Any], z_lid_out: float) -> dict[str, Any] | None:
+    logo = params.get("topLogo") or {}
+    if not logo.get("enabled"):
+        return None
+    loops_path = PROJECT_ROOT / str(logo["loopsFile"])
+    data = json.loads(loops_path.read_text(encoding="utf-8"))
+    cx, cy = float(logo["centerXY"][0]), float(logo["centerXY"][1])
+    depth = float(logo["depthMm"])
+    z0 = z_lid_out - depth
+    z1 = z_lid_out + EPS
+    glyph_ops: list[dict[str, Any]] = []
+    for g in data["glyphs"]:
+        outer = poly_z([pt2(cx + float(p[0]), cy + float(p[1])) for p in g["outer"]], z0, z1)
+        holes = [poly_z([pt2(cx + float(p[0]), cy + float(p[1])) for p in h], z0 - 0.1, z1 + 0.1) for h in g.get("holes") or []]
+        glyph_ops.append(diff(outer, holes))
+    return union(glyph_ops)
+
+
 def build_bottom_shell_doc(board: dict[str, Any], params: dict[str, Any]) -> dict[str, Any]:
     b = compute_bounds(board, params)
     f = params["caseFasteners"]
@@ -507,6 +525,11 @@ def build_top_lid_doc(board: dict[str, Any], params: dict[str, Any]) -> dict[str
     led_r = float(cool["topLedSightHoleDiameter"]) / 2.0
     for lx, ly in cool["topLedSightHolesXY"]:
         cuts.append(cyl(float(lx), float(ly), b["z_ceil_in"] - EPS, b["z_lid_out"] + EPS, led_r, 28))
+
+    # 顶盖前侧大空白区凹刻字标（单色无原生 text，经受控 polygon 布尔切除实现）
+    logo_cut = _top_logo_cut(params, b["z_lid_out"])
+    if logo_cut is not None:
+        cuts.append(logo_cut)
 
     return wrap_doc(
         "k11c_top_lid_v12",

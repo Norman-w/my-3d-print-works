@@ -12,7 +12,7 @@
 - **打印前必做**：
   1. 本机 `BambuStudio.conf` 记录当前 X1C 的 **AMS 4 槽位为 `GFG99`（Generic PETG）**（1/2/4 槽均为 `GFG99`，配置中无品牌/颜色/烘干记录）。CLI 单材 3MF 默认映射托盘 1（颜色 `#3B82F6`），请在 Bambu Studio 中**核对实物 AMS 4 耗材、0.4 mm 喷嘴与 Textured PEI Plate，将对象手动映射到 AMS 4 后重新切片再发送打印**。
   2. 工艺：`0.20 mm` 层高、4 壁（**`arachne`**，`detect_thin_wall=1`）、5 顶/底实心层、20% gyroid 填充、`enable_support=0`、`no_brim`。
-  3. 预估耗时：**10,164 秒（约 2 小时 49 分钟）**；耗材：**84.83 g（27.77 m）**；越界：`false`；支撑：`false`。
+  3. 预估耗时：**10,281 秒（约 2 小时 51 分钟）**；耗材：**84.91 g（27.80 m）**；越界：`false`；支撑：`false`。
   4. 详见 [plate-v1.2-check.txt](output/validation/plate-v1.2-check.txt)。
 
 ![一盘两件排版预览（10 mm 间距）](output/previews/kickpi_k11c_v1.2_plate_preview.png)
@@ -41,6 +41,7 @@
   - 左边（`-X`）：合并宽槽 **`leftTfAndAuxBay`（`Y = 8.5..36.0, Z = -0.2..7.0`）**，统一覆盖 MicroSD TF 卡（外指腹斜槽中心 `Y = 16.5`）、`SPK/MIC`（RHS `Y = 25.8`）与 `RTC/FAN`（RHS `Y = 33.0`）；另设 MIPI/LVDS + 背面 MIPI CSI 复合槽 `Y = 39.0..58.0, Z = -3.2..6.6`。
   - 右边（`+X`）：双 IPEX 天线出口 `Y = 8.5..22.0`、LED 侧窗 `Y = 24.8..30.8`、三按键槽 `Y = 52.0..67.0`（带外指腹斜槽）。
 - **散热风道**：顶盖正对 `(64.5, 30.5)` 开设 7 条 3.0 mm 风扇格栅 + 4× Ø3.3 mm 4010 安装孔（距格栅最小实体筋 **≥2.8 mm**）+ 左侧 3 条 PMIC 散热槽 + 右侧 2 条网口 PHY 散热槽 + 2× **Ø2.1 mm** 顶部 LED 观景孔（`108.0, 29.4 / 26.1`，孔间筋厚 **1.2 mm**）；底壳底面 9 条进风槽，且 `-X`/`+X` 侧壁均开低位辅助进风槽与高位排风槽，平放桌面仍可进风。
+- **顶盖字标**：前侧大空白区（中心 `(55.0, 63.8)`）凹刻 **`Norman`**（`DIN Alternate:style=Bold`，**55.4 × 12.0 mm**，深 **0.40 mm** = 2 层 @ 0.20 mm，底留 2.0 mm 实壁），轮廓固化于 [norman-wordmark-loops.json](params/norman-wordmark-loops.json)，经受控 `polygon` 布尔切除重建，跨机器重放零字体依赖。
 
 ## 配套非打印五金
 
@@ -90,8 +91,8 @@ bash scripts/export_and_slice.sh
 |---|---|---|
 | 原厂图纸与实拍对核 | 已完成 | [board-reference.json](docs/board-reference.json)、[CAD 叠加图](output/previews/kickpi_k11c_v1.2_cad_overlay.png) |
 | NDDS MCP 幂等重放与注册表同步 | 已完成 | 两次重放 SHA 一致，`changed=False`，4 步工序，无重复 |
-| 网格封闭性、单连通壳/正有向体积与 11 组严格干涉（含 25 mm 插头扫掠体） | 已完成 | [mesh-check.txt](output/validation/mesh-check.txt)：STL 与 3MF 内两件均为 `watertight=True`、`edge_components=1`、`signed_vol > 0`（底壳 `28712.41 mm³` / 顶盖 `48552.23 mm³`），11 组均确认 `Current top level object is empty.` |
+| 网格封闭性、单连通壳/正有向体积与 11 组严格干涉（含 25 mm 插头扫掠体） | 已完成 | [mesh-check.txt](output/validation/mesh-check.txt)：STL 与 3MF 内两件均为 `watertight=True`、`edge_components=1`、`signed_vol > 0`（底壳 `28712.41 mm³` / 顶盖 `48457.48 mm³`），11 组均确认 `Current top level object is empty.` |
 | Bambu Studio 切片与轻量 3MF 复开 | 已完成 | [plate-v1.2-check.txt](output/validation/plate-v1.2-check.txt)、[manifest.json](output/validation/manifest.json) |
 | 实物卡尺 / 打印 / 扭矩 / 热测试 | pending | 淘宝 MCP 离线；板次、孔径（M2.5 vs M3）、板厚、散热器+风扇实高、插头护套、AMS 4 实物料卷、自攻扭矩与连续轮播温升均待实物验证 |
 
-- 2026-12-26：完成 v1.2 两轮盲审整改（右手系修正、杯头自攻外耳、宽窗零细柱、NDDS `loft` CW 顶点环修复使 STL/3MF 均满足单连通正有向体积、`leftTfAndAuxBay` 合并覆盖 `SPK/MIC` 与 `RTC/FAN`、`lidStopBottomZ=4.4`、`Ø2.1` LED 孔、25 mm 插头扫掠验证、`export_and_slice.sh` 单连通硬门禁与 `result.json` 隔离、注册表 `displayName` 同步、Arachne 10 mm 排版切片）；未自动打印。
+- 2026-12-26：顶盖前侧大空白区新增 `Norman` 凹刻字标（`0.40 mm` 深、`55.4 × 12.0 mm`，`params/norman-wordmark-loops.json` 固化轮廓），重新通过 NDDS MCP 双次幂等重放、单连通门禁、11 组干涉与 X1C PETG 3MF 切片复开；未自动打印。

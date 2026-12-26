@@ -9,17 +9,18 @@
     "project.json": "615cdbe9041103af2103baa90a588ed5419556d0cceef074262509564ebbdce4",
     "directory.meta.json": "7c2f5a371eb5e668c555e5bdde6da13a8d94a411c3196d98c544afd26e480a48",
     "docs/board-reference.json": "1782dc5015f9dde3a1a9dd79cfed11e89f0fbb33dc3d1282aa55dcce15496ad8",
-    "params/enclosure-params.json": "abfd5fdc4daa032ccc4ea40f831185eeec533a95c795f67b7091ab19f2670587",
+    "params/enclosure-params.json": "02236ea241a13c26380bed6b237f11a7910ca077a6d992488ec43e012c72f96a",
+    "params/norman-wordmark-loops.json": "911dec7e2a84d031df9c1250f0135e9c76dc32610862d9527c06a66f561d94de",
     "component-composition.scad": "4113af196b2bd33a8fb82b84bfba532e144500d2724927937e795541b59e01f4",
-    ".ndds/semantic-object-registry.json": "c5d2c1af6c18ba1dbb1eed71764cbd8239ed5dd23f1da6dc3bb0944652dcd99d",
+    ".ndds/semantic-object-registry.json": "f53f33bc466be90a756accd6b06349aa7430fb94e2f7e303de5e6f34b8d74dbe",
     "parts/bottom-shell.scad": "191682a4d8a09b8dcaf488603912178c7d4516a280eee67131282fe07153108a",
-    "parts/top-lid.scad": "cafb5e5bb7929b5e986ceef92470042724329997a67b4685030879d6b0a5b4ee",
+    "parts/top-lid.scad": "4f8968a4b42d25e510406fae9cb70e20239626d80bb9c9874063e92ae9943ca9",
     "reference/parts/k11c-pcb.scad": "84e698bb863da4da4f51821588e970c45ceab6e3d4a986349500ae52a6c64760",
     "reference/parts/k11c-connectors.scad": "d3a0a309c578753e113c9e97e1073c7cab3d683bcb3306a3d444f1ac9301129b",
     "reference/parts/k11c-heatsink-fan.scad": "175fb78e5aadcc55920c566b685e9c58b5b9ea44dea0d4f3a71997cbb55d68c0",
     "reference/parts/m3-fasteners.scad": "13c84af2c1d0b818e411fddab15ca396c73240d911774bd20e9ffee2462b56a6",
-    "scripts/build_enclosure_shapes.py": "a65cb7adf73d06d22cf6f4850f55fefbbc97118ef518b18727e8776e6a117048",
-    "scripts/export_and_slice.sh": "1095c00754202f88445b08a61852adb7b844ce0b4a7211f74b6a38fad36a8aff"
+    "scripts/build_enclosure_shapes.py": "3eabbd481b16564c0fa332004e2ab073635e94a4a959bf476ec8228d91cde8cb",
+    "scripts/export_and_slice.sh": "d0ddd271d42f41d168ec561c5ee19519fc96b93b6c3b649407d62304b241544a"
   },
   "printableParts": [
     {
@@ -34,7 +35,7 @@
     {
       "partId": "top-lid",
       "stl": "output/3d-print/kickpi_k11c_top_lid_v1.2.stl",
-      "sha256": "5f427b6e86a21a2411995b3c59cca6d0642cf2e68410edaefbd71f656262372d",
+      "sha256": "8f970cd7ca26a2eb7fd781a3141d7e732849f2c4b112fe3c3fa3aba477a175fd",
       "quantity": 1,
       "orientation": "flipped 180 deg around X, exterior roof down on bed (translate Z +29.5 mm -> Z_bed=0)",
       "supportRequired": false,
@@ -61,12 +62,12 @@
   "plate3mf": {
     "path": "output/3d-print/kickpi_k11c_enclosure_PETG_plate_v1.2.3mf",
     "kind": "sliced-validated-lightweight-project-3mf (G-code stripped after CLI slice verification; re-slice and select AMS 4 in Bambu Studio)",
-    "sha256": "47dca48becfab2eab75d3b63fcba748bbfc2c1e0de22647fcae4ae4d65fc38c6",
+    "sha256": "46437332b77d3b3f9bab9505f215fb5adf4d8166cc29c6ff310a0955458f7047",
     "plates": 1,
     "objects": 2,
     "plateGapMm": 10.0,
-    "estimatedTimeSeconds": "10164",
-    "estimatedWeightGrams": "84.83",
+    "estimatedTimeSeconds": "10281",
+    "estimatedWeightGrams": "84.91",
     "outsidePlate": "false",
     "supportUsed": "false"
   },
