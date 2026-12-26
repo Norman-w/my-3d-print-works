@@ -1,0 +1,117 @@
+{
+  "result": {
+    "error_string": "Success.",
+    "layer_height": 0.20000000298023224,
+    "peak_rss_mb": 346.09375,
+    "plate_index": 0,
+    "return_code": 0,
+    "sliced_plates": [
+      {
+        "feature_type_times": {
+          "Bottom surface": 544.9017333984375,
+          "Bridge": 685.8596801757812,
+          "Custom": 428.24359130859375,
+          "Flush": 165.13018798828125,
+          "Gap infill": 6.0814642906188965,
+          "Inner wall": 3119.781982421875,
+          "Internal solid infill": 2232.271240234375,
+          "Outer wall": 1552.2069091796875,
+          "Overhang wall": 2.6400082111358643,
+          "Sparse infill": 439.4498291015625,
+          "Top surface": 509.0163879394531,
+          "Travel": 1045.861572265625,
+          "Undefined": 1030.89501953125
+        },
+        "filament_change_times": 1,
+        "filaments": [
+          {
+            "filament_id": "GFG99",
+            "id": 1,
+            "main_used_g": 32.6649169921875,
+            "total_used_g": 32.80080795288086
+          },
+          {
+            "filament_id": "GFG99",
+            "id": 2,
+            "main_used_g": 52.491764068603516,
+            "total_used_g": 53.16461944580078
+          }
+        ],
+        "id": 1,
+        "layer_filament_change": 0,
+        "main_predication": 10108.671875,
+        "obj_cached_cnt": 0,
+        "times": {
+          "conflict_check_time": 93,
+          "detect_overhangs_time": 12,
+          "export_gcode_time": 1386,
+          "flush_plan_time": 0,
+          "generate_support_material_time": 90,
+          "infill_generate_time": 313,
+          "infill_time": 1009,
+          "ironing_time": 0,
+          "make_perimeters_time": 1140,
+          "multifilament_segment_2d_time": 0,
+          "other_slice_time": 1,
+          "prepare_infill_time": 695,
+          "region_split_time": 0,
+          "skirt_brim_time": 2,
+          "slice_layers_time": 80,
+          "sliced_time": 3792,
+          "sliced_time_with_cache": 1388,
+          "support_detect_time": 0,
+          "support_interface_time": 0,
+          "support_normal_generate_time": 0,
+          "support_toolpath_time": 0,
+          "support_tree_generate_time": 0,
+          "toolpath_time": 54,
+          "wall_time": 1060,
+          "wipe_tower_time": 2
+        },
+        "total_predication": 10716.048828125,
+        "triangle_count": 10832,
+        "warning_message": ""
+      }
+    ],
+    "sparse_infill_density": 20.0,
+    "times": {
+      "export_3mf_time": 582,
+      "export_slicedata_time": 0,
+      "export_time": 951,
+      "import_time": 9,
+      "load_slicedata_time": 0,
+      "prepare_time": 15
+    },
+    "wall_loops": 4
+  },
+  "3mf_sha256": "82bd52d9c1db3719a19ef78da000657d0199f58e74c94466a22d90d8078a1d40",
+  "object_runs": [
+    [
+      "47",
+      54
+    ],
+    [
+      "58",
+      139
+    ]
+  ],
+  "material_switches_after_initial_load": 1,
+  "ams_mapping": [
+    4,
+    2
+  ],
+  "x_mm": [
+    58.6,
+    197.4
+  ],
+  "bottom_y_mm": [
+    8.2,
+    91.8
+  ],
+  "top_y_mm": [
+    164.2,
+    247.8
+  ],
+  "clearance_gap_mm": 72.4,
+  "official_X1C_start_template": true
+}

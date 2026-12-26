@@ -6,16 +6,9 @@
 
 ![KICKPI K11C 广告机外壳 v1.2 等轴预览](output/previews/kickpi_k11c_v1.2_isometric_axes.png)
 
-## 分件双色打印（2026-12-26 用户指定）
+## 同盘双色按对象顺序打印（2026-12-26 用户指定）
 
-独立单件 3MF，保持 v1.2 原 STL 和打印朝向、X1C 0.4mm / PETG / 0.20mm 原参数；均已真实切片、复开切片、确认不越界且无需支撑。打印一件并取下后再打另一件。
-
-| 3MF | 颜色 / 发送时AMS映射 | 预计时间 | 重量 |
-|---|---|---:|---:|
-| [底壳](output/3d-print/kickpi_k11c_bottom_shell_v1.2_black_AMS4.3mf) | 黑色 / 4 | 1h03m26s | 32.42g |
-| [Norman凹刻顶盖](output/3d-print/kickpi_k11c_top_lid_v1.2_white_AMS2.3mf) | 白色 / 2 | 1h48m48s | 52.58g |
-
-3MF 单材的内部耗材编号仍为 1；实际发送时按表选择 AMS 槽，核对实物耗材、颜色和热床。重建脚本：`python3 scripts/slice_separate_plates.py`。验证记录：`output/validation/separate-plates-v1.2.json`。
+使用 [同盘顺序打印3MF](output/3d-print/kickpi_k11c_enclosure_v1.2_black4_white2_by_object.3mf)，X1C 0.4mm / Generic PETG / 0.20mm，原厂 X1C 启动及换料模板，逐件打印而非逐层换色。先黑色底壳（AMS 4，内部编号1），再白色 Norman 凹刻顶盖（AMS 2，内部编号2）；一次对象间换料、无擦拭塔。前后相距72.4mm，实际切片喷头避碰通过、单盘、零警告；G-code 验证为54层底壳后139层顶盖。预计2h58m36s，约85.96g。发送时仍须核对实际两个AMS映射。验证见 `output/validation/sequential-plate-v1.2.json`。
 
 ## 整盘切片与打印指引（Bambu Lab X1C / AMS 4）
 
