@@ -84,7 +84,7 @@
     },
     "wall_loops": 4
   },
-  "3mf_sha256": "82bd52d9c1db3719a19ef78da000657d0199f58e74c94466a22d90d8078a1d40",
+  "3mf_sha256": "ab897b8655bc9ffaa9d3eb6e492ad0932e48996276fd130bb132766ac4d4d21f",
   "object_runs": [
     [
       "47",
@@ -113,5 +113,15 @@
     247.8
   ],
   "clearance_gap_mm": 72.4,
-  "official_X1C_start_template": true
+  "official_X1C_start_template": true,
+  "studio_GUI_reslice": {
+    "verified": true,
+    "plates": 1,
+    "material_switches": 1,
+    "weight_g": 85.97,
+    "estimated_time": "2h59m",
+    "accepted_printer": "X1C",
+    "slot_map": "A4 black then A2 white",
+    "status": "accepted/preparing, 0/193 layers"
+  }
 }
