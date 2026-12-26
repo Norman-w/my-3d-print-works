@@ -6,6 +6,17 @@
 
 ![KICKPI K11C 广告机外壳 v1.2 等轴预览](output/previews/kickpi_k11c_v1.2_isometric_axes.png)
 
+## 分件双色打印（2026-12-26 用户指定）
+
+独立单件 3MF，保持 v1.2 原 STL 和打印朝向、X1C 0.4mm / PETG / 0.20mm 原参数；均已真实切片、复开切片、确认不越界且无需支撑。打印一件并取下后再打另一件。
+
+| 3MF | 颜色 / 发送时AMS映射 | 预计时间 | 重量 |
+|---|---|---:|---:|
+| [底壳](output/3d-print/kickpi_k11c_bottom_shell_v1.2_black_AMS4.3mf) | 黑色 / 4 | 1h03m26s | 32.42g |
+| [Norman凹刻顶盖](output/3d-print/kickpi_k11c_top_lid_v1.2_white_AMS2.3mf) | 白色 / 2 | 1h48m48s | 52.58g |
+
+3MF 单材的内部耗材编号仍为 1；实际发送时按表选择 AMS 槽，核对实物耗材、颜色和热床。重建脚本：`python3 scripts/slice_separate_plates.py`。验证记录：`output/validation/separate-plates-v1.2.json`。
+
 ## 整盘切片与打印指引（Bambu Lab X1C / AMS 4）
 
 - 用 Bambu Studio 打开 [kickpi_k11c_enclosure_PETG_plate_v1.2.3mf](output/3d-print/kickpi_k11c_enclosure_PETG_plate_v1.2.3mf)（1 盘 2 件，**Y 向间距 10.0 mm**，已剥离内嵌 G-code，**未自动下发打印**）。
